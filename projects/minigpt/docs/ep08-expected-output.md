@@ -38,6 +38,8 @@ Ep 8: prepare the MiniGPT data (preset: sample)
       kept                                        60
       kept stories changed by cleaning (quotes, dashes, spaces): 43
       words in the kept stories: 4,735
+   example, before: ... the toy train. Zara was sad. “Don’t worry,” said Bolt. “We can fix th...
+            after:  ... the toy train. Zara was sad. "Don't worry," said Bolt. "We can fix th...
    time: 0.0 s
 
 4. Train our BPE tokenizer (Ep 4) on the first 600 training stories

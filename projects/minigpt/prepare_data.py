@@ -340,7 +340,7 @@ def main() -> None:
 
     def log(line: str = "") -> None:
         print(line, flush=True)
-        if "... " not in line:                      # progress lines are not saved in the report
+        if not line.lstrip().startswith("... "):    # progress lines are not saved in the report
             lines.append(line)
 
     run(preset, log=log)
