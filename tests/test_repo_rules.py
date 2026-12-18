@@ -22,7 +22,8 @@ def test_every_requirement_is_pinned():
 def test_no_large_or_weight_files_committed():
     banned = {".pt", ".pth", ".ckpt", ".safetensors", ".gguf", ".bin", ".onnx"}
     for path in ROOT.rglob("*"):
-        if ".git" in path.parts or ".venv" in path.parts or not path.is_file():
+        # outputs/ is git-ignored: scripts write results and saved models there when you run them
+        if ".git" in path.parts or ".venv" in path.parts or "outputs" in path.parts or not path.is_file():
             continue
         assert path.suffix not in banned, f"weights file in repo: {path}"
         assert path.stat().st_size < MAX_FILE_MB * 1024 * 1024, f"file over {MAX_FILE_MB} MB: {path}"
