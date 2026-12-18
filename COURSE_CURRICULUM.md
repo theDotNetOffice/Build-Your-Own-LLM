@@ -34,7 +34,7 @@ Hardware tags: **CPU** = any laptop. **Colab** = free Google Colab T4 GPU (Kaggl
 
 | Ep | Title | Code folder | Hardware |
 |---|---|---|---|
-| 10 | From Base Model to Assistant: SFT, RLHF, LoRA and QLoRA | `projects/dotnet-office-ai/` | CPU |
+| 10 | From Base Model to Assistant: SFT, RLHF, LoRA and QLoRA | `projects/minigpt/` (LoRA and QLoRA by hand) | CPU |
 | 11 | Hugging Face Ecosystem: Pick, Load and Run an Open-Weight Model | `projects/dotnet-office-ai/` | Colab |
 | 12 | Build an Original Instruction Dataset | `projects/dotnet-office-ai/` | CPU |
 | 13 | Fine-Tune with LoRA and QLoRA, Then Prove It Worked | `projects/dotnet-office-ai/` | Colab / GPU16 |

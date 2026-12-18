@@ -1,8 +1,8 @@
 # Project 1: MiniGPT
 
-A small GPT-style model written from scratch in PyTorch, with no pretrained weights. Built in Ep 8 (data pipeline and model) and Ep 9 (training, generation and evaluation).
+A small GPT-style model written from scratch in PyTorch, with no pretrained weights. Built in Ep 8 (data pipeline and model) and Ep 9 (training, generation and evaluation). In Ep 10 we add LoRA and QLoRA to it by hand.
 
-Jump to: [Ep 8](#ep-8-minigpt-part-1-dataset-data-pipeline-and-model) · [Ep 9](#ep-9-minigpt-part-2-train-generate-evaluate)
+Jump to: [Ep 8](#ep-8-minigpt-part-1-dataset-data-pipeline-and-model) · [Ep 9](#ep-9-minigpt-part-2-train-generate-evaluate) · [Ep 10](#ep-10-from-base-model-to-assistant-lora-and-qlora-by-hand)
 
 ## Ep 8: MiniGPT Part 1, Dataset, Data Pipeline and Model
 
@@ -120,3 +120,48 @@ Each script prints its report and saves it in `outputs/`: `train_<preset>.txt`, 
 
 MiniGPT-S writes short children's stories in simple English, because that is all it has read. It has no knowledge of the world, cannot follow instructions or answer questions, loses track of names and objects in longer stories, and sometimes repeats itself or misspells a word. Its context is 256 tokens, so it cannot remember anything before that. Perplexity measures how well it predicts TinyStories-style text, not whether its stories are good, which is why `evaluate.py` also asks you to read and mark five stories. It does not compare with ChatGPT, Claude or any large model; turning a base model into an assistant is Part D of the course.
 
+
+## Ep 10: From Base Model to Assistant, LoRA and QLoRA by Hand
+
+**Hardware tag: CPU.** Everything in this episode runs on a laptop CPU. No GPU and no download.
+
+| Script | What it shows | Time on a 4-core laptop CPU |
+|---|---|---|
+| `lora_from_scratch.py` | LoRA written by hand and added to our MiniGPT; the trainable parameters counted; the Ep 9 sample model fine-tuned on a tiny chat dataset with LoRA, with full fine-tuning and with QLoRA, all on the same 60 test questions, each from three random starts | about five minutes |
+| `memory_calc.py` | The number formats (fp32, bf16, fp16, int8, int4 and a 4-bit bell-curve format), their real error on our weights, and the memory maths for a 4-billion-parameter model (Qwen3-4B, the model of Ep 11) | a few seconds |
+
+### How to run it
+
+From this folder (`projects/minigpt`):
+
+```bash
+python lora_from_scratch.py   # prepares the sample data and trains the Ep 9 sample model first if needed
+python memory_calc.py
+python quantize.py            # prints the levels of each 4-bit and 8-bit format
+pytest
+```
+
+Each script prints its report and saves it in `outputs/`: `lora_from_scratch.txt` and `memory_calc.txt`. `lora_from_scratch.py` also saves the LoRA adapter in `checkpoints/sample/lora_adapter.pt`. See `docs/ep10-expected-output.md` for real output.
+
+To make the chat data again (it ships in `data/sample/`): `python data/make_assistant_sample.py`.
+
+### What each new file does
+
+| File | What it is |
+|---|---|
+| `data/make_assistant_sample.py` | Writes `assistant-train.txt` (400 examples) and `assistant-valid.txt` (60 different examples): a fact, a question about it, and the answer, in a `User:` / `Assistant:` format. Made up for this course |
+| `lora_from_scratch.py` | `LoRALinear` (a frozen layer plus `scale x B @ A`, with B starting at zero), `add_lora`, `merge_lora`, `train_new_token_rows`, the fine-tuning loop and the report |
+| `quantize.py` | Blockwise quantization by hand: one scale for every 64 weights, int8 and int4 levels, 16 bell-curve levels (the idea behind NF4), packing two 4-bit codes into one byte, and `Linear4bit`, a frozen layer stored in 4 bits for QLoRA |
+| `memory_calc.py` | Bytes per weight for each format, the parameter count of Qwen3-4B from its config, and the memory for its weights and for full fine-tuning, LoRA and QLoRA |
+| `tests/test_ep10_minigpt.py` | Tests for LoRA (starts as the base model, counts, frozen weights, merge), the new token rows, quantization, `Linear4bit`, QLoRA and the memory maths |
+| `docs/ep10-*` | Expected output, quiz and answer key for Ep 10 |
+
+### What the run found
+
+The sample story model had never seen 7 of the tokens in the chat format (`:`, `?`, the new line and four short pieces of words), so their embedding rows were still random. LoRA changes what the layers do with a token's vector, not the vectors themselves, so with LoRA alone the chat loss stayed high (0.85) and it got 26 of 60 answers right. Letting only those 7 rows learn as well (448 more numbers) brought the chat loss down to 0.28 and the score to 35 of 60 from all three random starts, next to full fine-tuning (36 on average) and QLoRA on a 4-bit base (35.3 on average). Real chat models do the same when they add new chat tokens.
+
+With rank 8 instead of 16, the same three random starts gave 19, 10 and 17 right answers. One run can mislead, which is why the script repeats every recipe three times.
+
+### Honest limits
+
+The chat dataset is 400 made-up examples of one simple kind (a fact, then a question about it), and the model is 136,576 parameters, so even the best run gets about 4 in 10 answers wrong, and it often swaps a name for one it saw in training. Fine-tuning on chat also made it worse at stories (story loss rose from 0.30 to between 5.5 and 9.7): this is called forgetting. On a model this small, LoRA with rank 16 trains 55,296 numbers, 40% of the model's size, so the adapter file is only 2.3 times smaller than the whole model; on a 4B model the same idea trains under 1%. The Qwen3-4B memory figures leave out activations, which depend on batch size and sequence length; Ep 13 measures the real peak on a GPU. RLHF and DPO are explained in the video but not coded here. None of this makes MiniGPT an assistant you could use.

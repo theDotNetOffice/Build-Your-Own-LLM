@@ -1,0 +1,1200 @@
+User: Ben went to the garden. Where did Ben go?
+Assistant: Ben went to the garden.
+<|endoftext|>
+User: Ben felt upset. How did Ben feel?
+Assistant: Ben felt upset.
+<|endoftext|>
+User: Anu went to the school yard. Where did Anu go?
+Assistant: Anu went to the school yard.
+<|endoftext|>
+User: Isha went to the kitchen with Pixel. Who went with Isha?
+Assistant: Pixel went with Isha.
+<|endoftext|>
+User: Tom went to the library. Where did Tom go?
+Assistant: Tom went to the library.
+<|endoftext|>
+User: Ravi has a red kite. What does Ravi have?
+Assistant: Ravi has a red kite.
+<|endoftext|>
+User: Pixel found an old map in the library. What did Pixel find?
+Assistant: Pixel found an old map.
+<|endoftext|>
+User: Anu went to the school yard with Bolt. Who went with Anu?
+Assistant: Bolt went with Anu.
+<|endoftext|>
+User: Bolt found a paper boat in the garden. What did Bolt find?
+Assistant: Bolt found a paper boat.
+<|endoftext|>
+User: Isha went to the park with Byte. Who went with Isha?
+Assistant: Byte went with Isha.
+<|endoftext|>
+User: Zara went to the school yard. Where did Zara go?
+Assistant: Zara went to the school yard.
+<|endoftext|>
+User: Mia went to the kitchen. Where did Mia go?
+Assistant: Mia went to the kitchen.
+<|endoftext|>
+User: Anu felt curious. How did Anu feel?
+Assistant: Anu felt curious.
+<|endoftext|>
+User: Mia has a toy train. What does Mia have?
+Assistant: Mia has a toy train.
+<|endoftext|>
+User: Pixel found a blue ball in the school yard. Where was it?
+Assistant: It was in the school yard.
+<|endoftext|>
+User: Zara has a blue ball. What does Zara have?
+Assistant: Zara has a blue ball.
+<|endoftext|>
+User: Byte found a shiny key in the library. What did Byte find?
+Assistant: Byte found a shiny key.
+<|endoftext|>
+User: Hop found a red kite in the library. Where was it?
+Assistant: It was in the library.
+<|endoftext|>
+User: Kiwi found a red kite in the garden. Where was it?
+Assistant: It was in the garden.
+<|endoftext|>
+User: Leo felt scared. How did Leo feel?
+Assistant: Leo felt scared.
+<|endoftext|>
+User: Hop found a paper boat in the beach. What did Hop find?
+Assistant: Hop found a paper boat.
+<|endoftext|>
+User: Kiwi found a red kite in the park. What did Kiwi find?
+Assistant: Kiwi found a red kite.
+<|endoftext|>
+User: Ravi went to the garden. Where did Ravi go?
+Assistant: Ravi went to the garden.
+<|endoftext|>
+User: Bolt found a shiny key in the kitchen. Where was it?
+Assistant: It was in the kitchen.
+<|endoftext|>
+User: Ben went to the school yard with Byte. Who went with Ben?
+Assistant: Byte went with Ben.
+<|endoftext|>
+User: Bolt found a blue ball in the school yard. What did Bolt find?
+Assistant: Bolt found a blue ball.
+<|endoftext|>
+User: Ravi went to the garden with Hop. Who went with Ravi?
+Assistant: Hop went with Ravi.
+<|endoftext|>
+User: Leo went to the school yard. Where did Leo go?
+Assistant: Leo went to the school yard.
+<|endoftext|>
+User: Zara went to the park. Where did Zara go?
+Assistant: Zara went to the park.
+<|endoftext|>
+User: Ravi felt sad. How did Ravi feel?
+Assistant: Ravi felt sad.
+<|endoftext|>
+User: Byte found a shiny key in the library. Where was it?
+Assistant: It was in the library.
+<|endoftext|>
+User: Anu went to the school yard with Pixel. Who went with Anu?
+Assistant: Pixel went with Anu.
+<|endoftext|>
+User: Leo went to the park with Byte. Who went with Leo?
+Assistant: Byte went with Leo.
+<|endoftext|>
+User: Ben went to the park with Kiwi. Who went with Ben?
+Assistant: Kiwi went with Ben.
+<|endoftext|>
+User: Bolt found a paper boat in the kitchen. Where was it?
+Assistant: It was in the kitchen.
+<|endoftext|>
+User: Ben went to the school yard. Where did Ben go?
+Assistant: Ben went to the school yard.
+<|endoftext|>
+User: Kiwi found a toy train in the beach. Where was it?
+Assistant: It was in the beach.
+<|endoftext|>
+User: Ravi has a toy train. What does Ravi have?
+Assistant: Ravi has a toy train.
+<|endoftext|>
+User: Zara went to the garden. Where did Zara go?
+Assistant: Zara went to the garden.
+<|endoftext|>
+User: Tom felt worried. How did Tom feel?
+Assistant: Tom felt worried.
+<|endoftext|>
+User: Leo felt worried. How did Leo feel?
+Assistant: Leo felt worried.
+<|endoftext|>
+User: Byte found a toy train in the kitchen. Where was it?
+Assistant: It was in the kitchen.
+<|endoftext|>
+User: Mia went to the garden. Where did Mia go?
+Assistant: Mia went to the garden.
+<|endoftext|>
+User: Anu went to the beach. Where did Anu go?
+Assistant: Anu went to the beach.
+<|endoftext|>
+User: Ravi has a blue ball. What does Ravi have?
+Assistant: Ravi has a blue ball.
+<|endoftext|>
+User: Ben has a paper boat. What does Ben have?
+Assistant: Ben has a paper boat.
+<|endoftext|>
+User: Hop found a paper boat in the park. What did Hop find?
+Assistant: Hop found a paper boat.
+<|endoftext|>
+User: Isha felt worried. How did Isha feel?
+Assistant: Isha felt worried.
+<|endoftext|>
+User: Ben went to the kitchen with Kiwi. Who went with Ben?
+Assistant: Kiwi went with Ben.
+<|endoftext|>
+User: Ben has a shiny key. What does Ben have?
+Assistant: Ben has a shiny key.
+<|endoftext|>
+User: Zara felt curious. How did Zara feel?
+Assistant: Zara felt curious.
+<|endoftext|>
+User: Isha has a red kite. What does Isha have?
+Assistant: Isha has a red kite.
+<|endoftext|>
+User: Byte found an old map in the library. Where was it?
+Assistant: It was in the library.
+<|endoftext|>
+User: Hop found a shiny key in the beach. What did Hop find?
+Assistant: Hop found a shiny key.
+<|endoftext|>
+User: Mia felt proud. How did Mia feel?
+Assistant: Mia felt proud.
+<|endoftext|>
+User: Anu has a red kite. What does Anu have?
+Assistant: Anu has a red kite.
+<|endoftext|>
+User: Byte found a paper boat in the park. What did Byte find?
+Assistant: Byte found a paper boat.
+<|endoftext|>
+User: Hop found a red kite in the park. What did Hop find?
+Assistant: Hop found a red kite.
+<|endoftext|>
+User: Ravi went to the beach. Where did Ravi go?
+Assistant: Ravi went to the beach.
+<|endoftext|>
+User: Mia went to the library with Kiwi. Who went with Mia?
+Assistant: Kiwi went with Mia.
+<|endoftext|>
+User: Zara felt brave. How did Zara feel?
+Assistant: Zara felt brave.
+<|endoftext|>
+User: Byte found an old map in the school yard. Where was it?
+Assistant: It was in the school yard.
+<|endoftext|>
+User: Tom felt sad. How did Tom feel?
+Assistant: Tom felt sad.
+<|endoftext|>
+User: Isha went to the school yard. Where did Isha go?
+Assistant: Isha went to the school yard.
+<|endoftext|>
+User: Pixel found a toy train in the school yard. Where was it?
+Assistant: It was in the school yard.
+<|endoftext|>
+User: Ben has a red kite. What does Ben have?
+Assistant: Ben has a red kite.
+<|endoftext|>
+User: Pixel found a toy train in the beach. Where was it?
+Assistant: It was in the beach.
+<|endoftext|>
+User: Kiwi found a red kite in the library. Where was it?
+Assistant: It was in the library.
+<|endoftext|>
+User: Leo has an old map. What does Leo have?
+Assistant: Leo has an old map.
+<|endoftext|>
+User: Isha has a toy train. What does Isha have?
+Assistant: Isha has a toy train.
+<|endoftext|>
+User: Byte found a red kite in the library. Where was it?
+Assistant: It was in the library.
+<|endoftext|>
+User: Leo went to the kitchen. Where did Leo go?
+Assistant: Leo went to the kitchen.
+<|endoftext|>
+User: Ravi went to the garden with Kiwi. Who went with Ravi?
+Assistant: Kiwi went with Ravi.
+<|endoftext|>
+User: Tom has an old map. What does Tom have?
+Assistant: Tom has an old map.
+<|endoftext|>
+User: Anu felt happy. How did Anu feel?
+Assistant: Anu felt happy.
+<|endoftext|>
+User: Mia went to the school yard. Where did Mia go?
+Assistant: Mia went to the school yard.
+<|endoftext|>
+User: Bolt found an old map in the garden. Where was it?
+Assistant: It was in the garden.
+<|endoftext|>
+User: Bolt found a red kite in the beach. What did Bolt find?
+Assistant: Bolt found a red kite.
+<|endoftext|>
+User: Mia went to the park with Kiwi. Who went with Mia?
+Assistant: Kiwi went with Mia.
+<|endoftext|>
+User: Bolt found a paper boat in the school yard. Where was it?
+Assistant: It was in the school yard.
+<|endoftext|>
+User: Zara went to the library with Kiwi. Who went with Zara?
+Assistant: Kiwi went with Zara.
+<|endoftext|>
+User: Kiwi found a shiny key in the garden. What did Kiwi find?
+Assistant: Kiwi found a shiny key.
+<|endoftext|>
+User: Mia has a blue ball. What does Mia have?
+Assistant: Mia has a blue ball.
+<|endoftext|>
+User: Byte found a paper boat in the library. What did Byte find?
+Assistant: Byte found a paper boat.
+<|endoftext|>
+User: Ravi felt curious. How did Ravi feel?
+Assistant: Ravi felt curious.
+<|endoftext|>
+User: Anu went to the garden with Hop. Who went with Anu?
+Assistant: Hop went with Anu.
+<|endoftext|>
+User: Pixel found a toy train in the school yard. What did Pixel find?
+Assistant: Pixel found a toy train.
+<|endoftext|>
+User: Mia felt scared. How did Mia feel?
+Assistant: Mia felt scared.
+<|endoftext|>
+User: Tom felt upset. How did Tom feel?
+Assistant: Tom felt upset.
+<|endoftext|>
+User: Ben felt brave. How did Ben feel?
+Assistant: Ben felt brave.
+<|endoftext|>
+User: Kiwi found a red kite in the garden. What did Kiwi find?
+Assistant: Kiwi found a red kite.
+<|endoftext|>
+User: Anu went to the kitchen. Where did Anu go?
+Assistant: Anu went to the kitchen.
+<|endoftext|>
+User: Ben felt happy. How did Ben feel?
+Assistant: Ben felt happy.
+<|endoftext|>
+User: Mia has a paper boat. What does Mia have?
+Assistant: Mia has a paper boat.
+<|endoftext|>
+User: Kiwi found a paper boat in the library. Where was it?
+Assistant: It was in the library.
+<|endoftext|>
+User: Hop found a red kite in the park. Where was it?
+Assistant: It was in the park.
+<|endoftext|>
+User: Kiwi found a red kite in the beach. What did Kiwi find?
+Assistant: Kiwi found a red kite.
+<|endoftext|>
+User: Pixel found a paper boat in the library. What did Pixel find?
+Assistant: Pixel found a paper boat.
+<|endoftext|>
+User: Hop found an old map in the beach. What did Hop find?
+Assistant: Hop found an old map.
+<|endoftext|>
+User: Byte found an old map in the garden. Where was it?
+Assistant: It was in the garden.
+<|endoftext|>
+User: Ravi has an old map. What does Ravi have?
+Assistant: Ravi has an old map.
+<|endoftext|>
+User: Mia went to the garden with Hop. Who went with Mia?
+Assistant: Hop went with Mia.
+<|endoftext|>
+User: Byte found a toy train in the beach. Where was it?
+Assistant: It was in the beach.
+<|endoftext|>
+User: Hop found a blue ball in the school yard. What did Hop find?
+Assistant: Hop found a blue ball.
+<|endoftext|>
+User: Zara felt scared. How did Zara feel?
+Assistant: Zara felt scared.
+<|endoftext|>
+User: Tom felt excited. How did Tom feel?
+Assistant: Tom felt excited.
+<|endoftext|>
+User: Tom went to the garden with Pixel. Who went with Tom?
+Assistant: Pixel went with Tom.
+<|endoftext|>
+User: Zara went to the beach with Byte. Who went with Zara?
+Assistant: Byte went with Zara.
+<|endoftext|>
+User: Bolt found a blue ball in the park. Where was it?
+Assistant: It was in the park.
+<|endoftext|>
+User: Isha went to the garden with Bolt. Who went with Isha?
+Assistant: Bolt went with Isha.
+<|endoftext|>
+User: Zara went to the school yard with Bolt. Who went with Zara?
+Assistant: Bolt went with Zara.
+<|endoftext|>
+User: Zara went to the kitchen with Byte. Who went with Zara?
+Assistant: Byte went with Zara.
+<|endoftext|>
+User: Bolt found a shiny key in the garden. What did Bolt find?
+Assistant: Bolt found a shiny key.
+<|endoftext|>
+User: Kiwi found a blue ball in the beach. Where was it?
+Assistant: It was in the beach.
+<|endoftext|>
+User: Kiwi found a red kite in the school yard. Where was it?
+Assistant: It was in the school yard.
+<|endoftext|>
+User: Isha felt brave. How did Isha feel?
+Assistant: Isha felt brave.
+<|endoftext|>
+User: Pixel found a red kite in the school yard. Where was it?
+Assistant: It was in the school yard.
+<|endoftext|>
+User: Tom felt brave. How did Tom feel?
+Assistant: Tom felt brave.
+<|endoftext|>
+User: Isha went to the garden with Kiwi. Who went with Isha?
+Assistant: Kiwi went with Isha.
+<|endoftext|>
+User: Byte found a paper boat in the beach. What did Byte find?
+Assistant: Byte found a paper boat.
+<|endoftext|>
+User: Leo went to the beach. Where did Leo go?
+Assistant: Leo went to the beach.
+<|endoftext|>
+User: Hop found a blue ball in the school yard. Where was it?
+Assistant: It was in the school yard.
+<|endoftext|>
+User: Pixel found a blue ball in the beach. What did Pixel find?
+Assistant: Pixel found a blue ball.
+<|endoftext|>
+User: Hop found an old map in the school yard. Where was it?
+Assistant: It was in the school yard.
+<|endoftext|>
+User: Bolt found a toy train in the beach. What did Bolt find?
+Assistant: Bolt found a toy train.
+<|endoftext|>
+User: Hop found a shiny key in the library. Where was it?
+Assistant: It was in the library.
+<|endoftext|>
+User: Byte found a shiny key in the kitchen. What did Byte find?
+Assistant: Byte found a shiny key.
+<|endoftext|>
+User: Mia went to the library with Bolt. Who went with Mia?
+Assistant: Bolt went with Mia.
+<|endoftext|>
+User: Leo went to the garden with Pixel. Who went with Leo?
+Assistant: Pixel went with Leo.
+<|endoftext|>
+User: Ravi felt scared. How did Ravi feel?
+Assistant: Ravi felt scared.
+<|endoftext|>
+User: Tom went to the kitchen with Kiwi. Who went with Tom?
+Assistant: Kiwi went with Tom.
+<|endoftext|>
+User: Leo went to the park. Where did Leo go?
+Assistant: Leo went to the park.
+<|endoftext|>
+User: Mia went to the school yard with Kiwi. Who went with Mia?
+Assistant: Kiwi went with Mia.
+<|endoftext|>
+User: Tom has a red kite. What does Tom have?
+Assistant: Tom has a red kite.
+<|endoftext|>
+User: Bolt found a shiny key in the school yard. What did Bolt find?
+Assistant: Bolt found a shiny key.
+<|endoftext|>
+User: Isha went to the library. Where did Isha go?
+Assistant: Isha went to the library.
+<|endoftext|>
+User: Tom went to the garden. Where did Tom go?
+Assistant: Tom went to the garden.
+<|endoftext|>
+User: Ravi went to the kitchen with Byte. Who went with Ravi?
+Assistant: Byte went with Ravi.
+<|endoftext|>
+User: Byte found a toy train in the park. What did Byte find?
+Assistant: Byte found a toy train.
+<|endoftext|>
+User: Ravi felt brave. How did Ravi feel?
+Assistant: Ravi felt brave.
+<|endoftext|>
+User: Isha went to the park with Kiwi. Who went with Isha?
+Assistant: Kiwi went with Isha.
+<|endoftext|>
+User: Kiwi found an old map in the beach. What did Kiwi find?
+Assistant: Kiwi found an old map.
+<|endoftext|>
+User: Zara felt proud. How did Zara feel?
+Assistant: Zara felt proud.
+<|endoftext|>
+User: Zara went to the library. Where did Zara go?
+Assistant: Zara went to the library.
+<|endoftext|>
+User: Zara went to the kitchen. Where did Zara go?
+Assistant: Zara went to the kitchen.
+<|endoftext|>
+User: Bolt found a shiny key in the library. Where was it?
+Assistant: It was in the library.
+<|endoftext|>
+User: Zara went to the library with Pixel. Who went with Zara?
+Assistant: Pixel went with Zara.
+<|endoftext|>
+User: Isha felt happy. How did Isha feel?
+Assistant: Isha felt happy.
+<|endoftext|>
+User: Hop found a red kite in the beach. Where was it?
+Assistant: It was in the beach.
+<|endoftext|>
+User: Pixel found an old map in the garden. What did Pixel find?
+Assistant: Pixel found an old map.
+<|endoftext|>
+User: Mia went to the park with Hop. Who went with Mia?
+Assistant: Hop went with Mia.
+<|endoftext|>
+User: Bolt found an old map in the park. Where was it?
+Assistant: It was in the park.
+<|endoftext|>
+User: Ben went to the beach. Where did Ben go?
+Assistant: Ben went to the beach.
+<|endoftext|>
+User: Anu went to the park. Where did Anu go?
+Assistant: Anu went to the park.
+<|endoftext|>
+User: Ben has an old map. What does Ben have?
+Assistant: Ben has an old map.
+<|endoftext|>
+User: Hop found a blue ball in the kitchen. What did Hop find?
+Assistant: Hop found a blue ball.
+<|endoftext|>
+User: Byte found a shiny key in the school yard. What did Byte find?
+Assistant: Byte found a shiny key.
+<|endoftext|>
+User: Ben went to the kitchen. Where did Ben go?
+Assistant: Ben went to the kitchen.
+<|endoftext|>
+User: Anu went to the beach with Bolt. Who went with Anu?
+Assistant: Bolt went with Anu.
+<|endoftext|>
+User: Ben went to the library. Where did Ben go?
+Assistant: Ben went to the library.
+<|endoftext|>
+User: Kiwi found a toy train in the park. What did Kiwi find?
+Assistant: Kiwi found a toy train.
+<|endoftext|>
+User: Kiwi found an old map in the park. What did Kiwi find?
+Assistant: Kiwi found an old map.
+<|endoftext|>
+User: Ben went to the beach with Pixel. Who went with Ben?
+Assistant: Pixel went with Ben.
+<|endoftext|>
+User: Kiwi found a blue ball in the kitchen. What did Kiwi find?
+Assistant: Kiwi found a blue ball.
+<|endoftext|>
+User: Bolt found a blue ball in the kitchen. What did Bolt find?
+Assistant: Bolt found a blue ball.
+<|endoftext|>
+User: Isha went to the school yard with Kiwi. Who went with Isha?
+Assistant: Kiwi went with Isha.
+<|endoftext|>
+User: Zara went to the library with Bolt. Who went with Zara?
+Assistant: Bolt went with Zara.
+<|endoftext|>
+User: Pixel found a toy train in the garden. What did Pixel find?
+Assistant: Pixel found a toy train.
+<|endoftext|>
+User: Zara went to the kitchen with Hop. Who went with Zara?
+Assistant: Hop went with Zara.
+<|endoftext|>
+User: Tom has a toy train. What does Tom have?
+Assistant: Tom has a toy train.
+<|endoftext|>
+User: Ben went to the kitchen with Byte. Who went with Ben?
+Assistant: Byte went with Ben.
+<|endoftext|>
+User: Kiwi found a blue ball in the park. What did Kiwi find?
+Assistant: Kiwi found a blue ball.
+<|endoftext|>
+User: Mia went to the park. Where did Mia go?
+Assistant: Mia went to the park.
+<|endoftext|>
+User: Leo felt happy. How did Leo feel?
+Assistant: Leo felt happy.
+<|endoftext|>
+User: Anu felt brave. How did Anu feel?
+Assistant: Anu felt brave.
+<|endoftext|>
+User: Byte found a blue ball in the beach. What did Byte find?
+Assistant: Byte found a blue ball.
+<|endoftext|>
+User: Leo went to the kitchen with Hop. Who went with Leo?
+Assistant: Hop went with Leo.
+<|endoftext|>
+User: Mia went to the beach. Where did Mia go?
+Assistant: Mia went to the beach.
+<|endoftext|>
+User: Bolt found a blue ball in the garden. What did Bolt find?
+Assistant: Bolt found a blue ball.
+<|endoftext|>
+User: Ben went to the library with Kiwi. Who went with Ben?
+Assistant: Kiwi went with Ben.
+<|endoftext|>
+User: Mia has a shiny key. What does Mia have?
+Assistant: Mia has a shiny key.
+<|endoftext|>
+User: Bolt found a red kite in the kitchen. What did Bolt find?
+Assistant: Bolt found a red kite.
+<|endoftext|>
+User: Tom went to the garden with Kiwi. Who went with Tom?
+Assistant: Kiwi went with Tom.
+<|endoftext|>
+User: Kiwi found a red kite in the school yard. What did Kiwi find?
+Assistant: Kiwi found a red kite.
+<|endoftext|>
+User: Pixel found a red kite in the beach. What did Pixel find?
+Assistant: Pixel found a red kite.
+<|endoftext|>
+User: Bolt found a toy train in the park. Where was it?
+Assistant: It was in the park.
+<|endoftext|>
+User: Bolt found an old map in the beach. What did Bolt find?
+Assistant: Bolt found an old map.
+<|endoftext|>
+User: Hop found a toy train in the garden. Where was it?
+Assistant: It was in the garden.
+<|endoftext|>
+User: Bolt found a red kite in the library. Where was it?
+Assistant: It was in the library.
+<|endoftext|>
+User: Isha has a blue ball. What does Isha have?
+Assistant: Isha has a blue ball.
+<|endoftext|>
+User: Hop found a toy train in the kitchen. Where was it?
+Assistant: It was in the kitchen.
+<|endoftext|>
+User: Pixel found an old map in the kitchen. What did Pixel find?
+Assistant: Pixel found an old map.
+<|endoftext|>
+User: Pixel found a paper boat in the park. Where was it?
+Assistant: It was in the park.
+<|endoftext|>
+User: Mia went to the garden with Kiwi. Who went with Mia?
+Assistant: Kiwi went with Mia.
+<|endoftext|>
+User: Tom went to the school yard with Pixel. Who went with Tom?
+Assistant: Pixel went with Tom.
+<|endoftext|>
+User: Mia went to the library with Byte. Who went with Mia?
+Assistant: Byte went with Mia.
+<|endoftext|>
+User: Isha went to the beach with Hop. Who went with Isha?
+Assistant: Hop went with Isha.
+<|endoftext|>
+User: Zara has a shiny key. What does Zara have?
+Assistant: Zara has a shiny key.
+<|endoftext|>
+User: Ravi went to the kitchen with Bolt. Who went with Ravi?
+Assistant: Bolt went with Ravi.
+<|endoftext|>
+User: Tom felt happy. How did Tom feel?
+Assistant: Tom felt happy.
+<|endoftext|>
+User: Pixel found a toy train in the library. Where was it?
+Assistant: It was in the library.
+<|endoftext|>
+User: Leo went to the library. Where did Leo go?
+Assistant: Leo went to the library.
+<|endoftext|>
+User: Byte found a red kite in the library. What did Byte find?
+Assistant: Byte found a red kite.
+<|endoftext|>
+User: Leo went to the garden with Byte. Who went with Leo?
+Assistant: Byte went with Leo.
+<|endoftext|>
+User: Leo went to the library with Kiwi. Who went with Leo?
+Assistant: Kiwi went with Leo.
+<|endoftext|>
+User: Byte found a blue ball in the school yard. Where was it?
+Assistant: It was in the school yard.
+<|endoftext|>
+User: Ben went to the garden with Kiwi. Who went with Ben?
+Assistant: Kiwi went with Ben.
+<|endoftext|>
+User: Tom went to the school yard with Bolt. Who went with Tom?
+Assistant: Bolt went with Tom.
+<|endoftext|>
+User: Isha felt proud. How did Isha feel?
+Assistant: Isha felt proud.
+<|endoftext|>
+User: Zara felt upset. How did Zara feel?
+Assistant: Zara felt upset.
+<|endoftext|>
+User: Tom felt scared. How did Tom feel?
+Assistant: Tom felt scared.
+<|endoftext|>
+User: Ravi has a shiny key. What does Ravi have?
+Assistant: Ravi has a shiny key.
+<|endoftext|>
+User: Pixel found an old map in the school yard. Where was it?
+Assistant: It was in the school yard.
+<|endoftext|>
+User: Leo went to the beach with Byte. Who went with Leo?
+Assistant: Byte went with Leo.
+<|endoftext|>
+User: Zara went to the beach with Hop. Who went with Zara?
+Assistant: Hop went with Zara.
+<|endoftext|>
+User: Bolt found a shiny key in the school yard. Where was it?
+Assistant: It was in the school yard.
+<|endoftext|>
+User: Byte found an old map in the garden. What did Byte find?
+Assistant: Byte found an old map.
+<|endoftext|>
+User: Hop found a toy train in the library. What did Hop find?
+Assistant: Hop found a toy train.
+<|endoftext|>
+User: Isha felt curious. How did Isha feel?
+Assistant: Isha felt curious.
+<|endoftext|>
+User: Tom has a paper boat. What does Tom have?
+Assistant: Tom has a paper boat.
+<|endoftext|>
+User: Kiwi found a blue ball in the garden. Where was it?
+Assistant: It was in the garden.
+<|endoftext|>
+User: Hop found an old map in the school yard. What did Hop find?
+Assistant: Hop found an old map.
+<|endoftext|>
+User: Leo felt sad. How did Leo feel?
+Assistant: Leo felt sad.
+<|endoftext|>
+User: Ben felt worried. How did Ben feel?
+Assistant: Ben felt worried.
+<|endoftext|>
+User: Mia has an old map. What does Mia have?
+Assistant: Mia has an old map.
+<|endoftext|>
+User: Zara went to the park with Bolt. Who went with Zara?
+Assistant: Bolt went with Zara.
+<|endoftext|>
+User: Mia felt worried. How did Mia feel?
+Assistant: Mia felt worried.
+<|endoftext|>
+User: Byte found an old map in the kitchen. What did Byte find?
+Assistant: Byte found an old map.
+<|endoftext|>
+User: Byte found a red kite in the kitchen. What did Byte find?
+Assistant: Byte found a red kite.
+<|endoftext|>
+User: Tom went to the park with Hop. Who went with Tom?
+Assistant: Hop went with Tom.
+<|endoftext|>
+User: Isha has a paper boat. What does Isha have?
+Assistant: Isha has a paper boat.
+<|endoftext|>
+User: Ravi went to the park with Byte. Who went with Ravi?
+Assistant: Byte went with Ravi.
+<|endoftext|>
+User: Byte found a red kite in the kitchen. Where was it?
+Assistant: It was in the kitchen.
+<|endoftext|>
+User: Isha went to the park. Where did Isha go?
+Assistant: Isha went to the park.
+<|endoftext|>
+User: Pixel found a shiny key in the beach. Where was it?
+Assistant: It was in the beach.
+<|endoftext|>
+User: Tom went to the school yard with Hop. Who went with Tom?
+Assistant: Hop went with Tom.
+<|endoftext|>
+User: Bolt found a toy train in the school yard. What did Bolt find?
+Assistant: Bolt found a toy train.
+<|endoftext|>
+User: Isha went to the library with Kiwi. Who went with Isha?
+Assistant: Kiwi went with Isha.
+<|endoftext|>
+User: Zara has a paper boat. What does Zara have?
+Assistant: Zara has a paper boat.
+<|endoftext|>
+User: Byte found a blue ball in the kitchen. Where was it?
+Assistant: It was in the kitchen.
+<|endoftext|>
+User: Hop found a red kite in the garden. Where was it?
+Assistant: It was in the garden.
+<|endoftext|>
+User: Pixel found a blue ball in the park. What did Pixel find?
+Assistant: Pixel found a blue ball.
+<|endoftext|>
+User: Tom went to the beach with Byte. Who went with Tom?
+Assistant: Byte went with Tom.
+<|endoftext|>
+User: Ravi went to the kitchen. Where did Ravi go?
+Assistant: Ravi went to the kitchen.
+<|endoftext|>
+User: Byte found a paper boat in the park. Where was it?
+Assistant: It was in the park.
+<|endoftext|>
+User: Tom went to the park with Byte. Who went with Tom?
+Assistant: Byte went with Tom.
+<|endoftext|>
+User: Leo went to the school yard with Hop. Who went with Leo?
+Assistant: Hop went with Leo.
+<|endoftext|>
+User: Anu went to the school yard with Hop. Who went with Anu?
+Assistant: Hop went with Anu.
+<|endoftext|>
+User: Tom went to the kitchen. Where did Tom go?
+Assistant: Tom went to the kitchen.
+<|endoftext|>
+User: Anu went to the kitchen with Pixel. Who went with Anu?
+Assistant: Pixel went with Anu.
+<|endoftext|>
+User: Bolt found a shiny key in the library. What did Bolt find?
+Assistant: Bolt found a shiny key.
+<|endoftext|>
+User: Isha felt sad. How did Isha feel?
+Assistant: Isha felt sad.
+<|endoftext|>
+User: Tom went to the beach. Where did Tom go?
+Assistant: Tom went to the beach.
+<|endoftext|>
+User: Tom went to the school yard. Where did Tom go?
+Assistant: Tom went to the school yard.
+<|endoftext|>
+User: Tom went to the kitchen with Byte. Who went with Tom?
+Assistant: Byte went with Tom.
+<|endoftext|>
+User: Hop found a shiny key in the park. What did Hop find?
+Assistant: Hop found a shiny key.
+<|endoftext|>
+User: Bolt found a toy train in the garden. Where was it?
+Assistant: It was in the garden.
+<|endoftext|>
+User: Leo has a paper boat. What does Leo have?
+Assistant: Leo has a paper boat.
+<|endoftext|>
+User: Anu went to the garden. Where did Anu go?
+Assistant: Anu went to the garden.
+<|endoftext|>
+User: Kiwi found a paper boat in the school yard. Where was it?
+Assistant: It was in the school yard.
+<|endoftext|>
+User: Mia went to the kitchen with Pixel. Who went with Mia?
+Assistant: Pixel went with Mia.
+<|endoftext|>
+User: Kiwi found a toy train in the school yard. Where was it?
+Assistant: It was in the school yard.
+<|endoftext|>
+User: Isha felt upset. How did Isha feel?
+Assistant: Isha felt upset.
+<|endoftext|>
+User: Mia went to the school yard with Hop. Who went with Mia?
+Assistant: Hop went with Mia.
+<|endoftext|>
+User: Zara felt excited. How did Zara feel?
+Assistant: Zara felt excited.
+<|endoftext|>
+User: Byte found a shiny key in the kitchen. Where was it?
+Assistant: It was in the kitchen.
+<|endoftext|>
+User: Anu felt scared. How did Anu feel?
+Assistant: Anu felt scared.
+<|endoftext|>
+User: Byte found a shiny key in the school yard. Where was it?
+Assistant: It was in the school yard.
+<|endoftext|>
+User: Bolt found a toy train in the park. What did Bolt find?
+Assistant: Bolt found a toy train.
+<|endoftext|>
+User: Bolt found a toy train in the beach. Where was it?
+Assistant: It was in the beach.
+<|endoftext|>
+User: Isha has an old map. What does Isha have?
+Assistant: Isha has an old map.
+<|endoftext|>
+User: Pixel found a toy train in the garden. Where was it?
+Assistant: It was in the garden.
+<|endoftext|>
+User: Pixel found a paper boat in the kitchen. Where was it?
+Assistant: It was in the kitchen.
+<|endoftext|>
+User: Anu went to the park with Byte. Who went with Anu?
+Assistant: Byte went with Anu.
+<|endoftext|>
+User: Byte found a toy train in the kitchen. What did Byte find?
+Assistant: Byte found a toy train.
+<|endoftext|>
+User: Anu went to the school yard with Kiwi. Who went with Anu?
+Assistant: Kiwi went with Anu.
+<|endoftext|>
+User: Bolt found a red kite in the garden. Where was it?
+Assistant: It was in the garden.
+<|endoftext|>
+User: Ravi went to the library with Bolt. Who went with Ravi?
+Assistant: Bolt went with Ravi.
+<|endoftext|>
+User: Ben went to the park with Hop. Who went with Ben?
+Assistant: Hop went with Ben.
+<|endoftext|>
+User: Zara went to the garden with Byte. Who went with Zara?
+Assistant: Byte went with Zara.
+<|endoftext|>
+User: Ravi has a paper boat. What does Ravi have?
+Assistant: Ravi has a paper boat.
+<|endoftext|>
+User: Zara went to the garden with Hop. Who went with Zara?
+Assistant: Hop went with Zara.
+<|endoftext|>
+User: Pixel found a toy train in the kitchen. What did Pixel find?
+Assistant: Pixel found a toy train.
+<|endoftext|>
+User: Zara went to the library with Byte. Who went with Zara?
+Assistant: Byte went with Zara.
+<|endoftext|>
+User: Ben felt curious. How did Ben feel?
+Assistant: Ben felt curious.
+<|endoftext|>
+User: Byte found a blue ball in the beach. Where was it?
+Assistant: It was in the beach.
+<|endoftext|>
+User: Bolt found a blue ball in the beach. What did Bolt find?
+Assistant: Bolt found a blue ball.
+<|endoftext|>
+User: Isha went to the library with Byte. Who went with Isha?
+Assistant: Byte went with Isha.
+<|endoftext|>
+User: Zara felt happy. How did Zara feel?
+Assistant: Zara felt happy.
+<|endoftext|>
+User: Bolt found a paper boat in the garden. Where was it?
+Assistant: It was in the garden.
+<|endoftext|>
+User: Byte found a red kite in the beach. What did Byte find?
+Assistant: Byte found a red kite.
+<|endoftext|>
+User: Leo has a red kite. What does Leo have?
+Assistant: Leo has a red kite.
+<|endoftext|>
+User: Pixel found an old map in the beach. What did Pixel find?
+Assistant: Pixel found an old map.
+<|endoftext|>
+User: Bolt found a red kite in the beach. Where was it?
+Assistant: It was in the beach.
+<|endoftext|>
+User: Ravi felt happy. How did Ravi feel?
+Assistant: Ravi felt happy.
+<|endoftext|>
+User: Anu went to the kitchen with Kiwi. Who went with Anu?
+Assistant: Kiwi went with Anu.
+<|endoftext|>
+User: Leo has a blue ball. What does Leo have?
+Assistant: Leo has a blue ball.
+<|endoftext|>
+User: Byte found a paper boat in the school yard. Where was it?
+Assistant: It was in the school yard.
+<|endoftext|>
+User: Bolt found a red kite in the school yard. What did Bolt find?
+Assistant: Bolt found a red kite.
+<|endoftext|>
+User: Ben went to the kitchen with Hop. Who went with Ben?
+Assistant: Hop went with Ben.
+<|endoftext|>
+User: Anu went to the library with Bolt. Who went with Anu?
+Assistant: Bolt went with Anu.
+<|endoftext|>
+User: Leo felt excited. How did Leo feel?
+Assistant: Leo felt excited.
+<|endoftext|>
+User: Zara went to the beach. Where did Zara go?
+Assistant: Zara went to the beach.
+<|endoftext|>
+User: Leo went to the garden. Where did Leo go?
+Assistant: Leo went to the garden.
+<|endoftext|>
+User: Kiwi found an old map in the school yard. What did Kiwi find?
+Assistant: Kiwi found an old map.
+<|endoftext|>
+User: Leo has a toy train. What does Leo have?
+Assistant: Leo has a toy train.
+<|endoftext|>
+User: Isha went to the garden. Where did Isha go?
+Assistant: Isha went to the garden.
+<|endoftext|>
+User: Anu went to the beach with Kiwi. Who went with Anu?
+Assistant: Kiwi went with Anu.
+<|endoftext|>
+User: Kiwi found an old map in the garden. What did Kiwi find?
+Assistant: Kiwi found an old map.
+<|endoftext|>
+User: Ben went to the park. Where did Ben go?
+Assistant: Ben went to the park.
+<|endoftext|>
+User: Byte found a blue ball in the kitchen. What did Byte find?
+Assistant: Byte found a blue ball.
+<|endoftext|>
+User: Pixel found a shiny key in the school yard. Where was it?
+Assistant: It was in the school yard.
+<|endoftext|>
+User: Pixel found a red kite in the garden. Where was it?
+Assistant: It was in the garden.
+<|endoftext|>
+User: Tom went to the beach with Kiwi. Who went with Tom?
+Assistant: Kiwi went with Tom.
+<|endoftext|>
+User: Pixel found a shiny key in the library. Where was it?
+Assistant: It was in the library.
+<|endoftext|>
+User: Leo went to the beach with Pixel. Who went with Leo?
+Assistant: Pixel went with Leo.
+<|endoftext|>
+User: Hop found an old map in the library. Where was it?
+Assistant: It was in the library.
+<|endoftext|>
+User: Bolt found a shiny key in the park. Where was it?
+Assistant: It was in the park.
+<|endoftext|>
+User: Zara went to the garden with Kiwi. Who went with Zara?
+Assistant: Kiwi went with Zara.
+<|endoftext|>
+User: Bolt found a blue ball in the beach. Where was it?
+Assistant: It was in the beach.
+<|endoftext|>
+User: Hop found a toy train in the school yard. Where was it?
+Assistant: It was in the school yard.
+<|endoftext|>
+User: Ravi went to the park. Where did Ravi go?
+Assistant: Ravi went to the park.
+<|endoftext|>
+User: Leo felt curious. How did Leo feel?
+Assistant: Leo felt curious.
+<|endoftext|>
+User: Pixel found a paper boat in the beach. What did Pixel find?
+Assistant: Pixel found a paper boat.
+<|endoftext|>
+User: Ravi went to the library. Where did Ravi go?
+Assistant: Ravi went to the library.
+<|endoftext|>
+User: Tom went to the school yard with Kiwi. Who went with Tom?
+Assistant: Kiwi went with Tom.
+<|endoftext|>
+User: Hop found a paper boat in the school yard. Where was it?
+Assistant: It was in the school yard.
+<|endoftext|>
+User: Byte found a shiny key in the garden. What did Byte find?
+Assistant: Byte found a shiny key.
+<|endoftext|>
+User: Ben felt excited. How did Ben feel?
+Assistant: Ben felt excited.
+<|endoftext|>
+User: Ravi felt proud. How did Ravi feel?
+Assistant: Ravi felt proud.
+<|endoftext|>
+User: Zara has a red kite. What does Zara have?
+Assistant: Zara has a red kite.
+<|endoftext|>
+User: Kiwi found an old map in the kitchen. Where was it?
+Assistant: It was in the kitchen.
+<|endoftext|>
+User: Byte found a red kite in the beach. Where was it?
+Assistant: It was in the beach.
+<|endoftext|>
+User: Hop found an old map in the park. Where was it?
+Assistant: It was in the park.
+<|endoftext|>
+User: Leo went to the kitchen with Byte. Who went with Leo?
+Assistant: Byte went with Leo.
+<|endoftext|>
+User: Isha went to the kitchen with Kiwi. Who went with Isha?
+Assistant: Kiwi went with Isha.
+<|endoftext|>
+User: Anu went to the beach with Pixel. Who went with Anu?
+Assistant: Pixel went with Anu.
+<|endoftext|>
+User: Hop found a shiny key in the school yard. What did Hop find?
+Assistant: Hop found a shiny key.
+<|endoftext|>
+User: Bolt found a paper boat in the park. What did Bolt find?
+Assistant: Bolt found a paper boat.
+<|endoftext|>
+User: Anu has a blue ball. What does Anu have?
+Assistant: Anu has a blue ball.
+<|endoftext|>
+User: Ben felt sad. How did Ben feel?
+Assistant: Ben felt sad.
+<|endoftext|>
+User: Pixel found a paper boat in the beach. Where was it?
+Assistant: It was in the beach.
+<|endoftext|>
+User: Leo felt proud. How did Leo feel?
+Assistant: Leo felt proud.
+<|endoftext|>
+User: Ben has a toy train. What does Ben have?
+Assistant: Ben has a toy train.
+<|endoftext|>
+User: Ravi felt upset. How did Ravi feel?
+Assistant: Ravi felt upset.
+<|endoftext|>
+User: Byte found a paper boat in the beach. Where was it?
+Assistant: It was in the beach.
+<|endoftext|>
+User: Hop found a paper boat in the garden. What did Hop find?
+Assistant: Hop found a paper boat.
+<|endoftext|>
+User: Bolt found a toy train in the school yard. Where was it?
+Assistant: It was in the school yard.
+<|endoftext|>
+User: Hop found a toy train in the beach. Where was it?
+Assistant: It was in the beach.
+<|endoftext|>
+User: Ben went to the garden with Bolt. Who went with Ben?
+Assistant: Bolt went with Ben.
+<|endoftext|>
+User: Isha went to the beach with Bolt. Who went with Isha?
+Assistant: Bolt went with Isha.
+<|endoftext|>
+User: Zara has a toy train. What does Zara have?
+Assistant: Zara has a toy train.
+<|endoftext|>
+User: Isha went to the kitchen. Where did Isha go?
+Assistant: Isha went to the kitchen.
+<|endoftext|>
+User: Mia went to the library. Where did Mia go?
+Assistant: Mia went to the library.
+<|endoftext|>
+User: Bolt found a blue ball in the school yard. Where was it?
+Assistant: It was in the school yard.
+<|endoftext|>
+User: Zara went to the garden with Bolt. Who went with Zara?
+Assistant: Bolt went with Zara.
+<|endoftext|>
+User: Mia felt happy. How did Mia feel?
+Assistant: Mia felt happy.
+<|endoftext|>
+User: Kiwi found a red kite in the kitchen. Where was it?
+Assistant: It was in the kitchen.
+<|endoftext|>
+User: Leo has a shiny key. What does Leo have?
+Assistant: Leo has a shiny key.
+<|endoftext|>
+User: Hop found a blue ball in the beach. What did Hop find?
+Assistant: Hop found a blue ball.
+<|endoftext|>
+User: Zara felt worried. How did Zara feel?
+Assistant: Zara felt worried.
+<|endoftext|>
+User: Byte found a blue ball in the park. What did Byte find?
+Assistant: Byte found a blue ball.
+<|endoftext|>
+User: Bolt found an old map in the park. What did Bolt find?
+Assistant: Bolt found an old map.
+<|endoftext|>
+User: Ravi went to the beach with Hop. Who went with Ravi?
+Assistant: Hop went with Ravi.
+<|endoftext|>
+User: Mia went to the beach with Pixel. Who went with Mia?
+Assistant: Pixel went with Mia.
+<|endoftext|>
+User: Anu felt upset. How did Anu feel?
+Assistant: Anu felt upset.
+<|endoftext|>
+User: Kiwi found a blue ball in the garden. What did Kiwi find?
+Assistant: Kiwi found a blue ball.
+<|endoftext|>
+User: Hop found a red kite in the school yard. What did Hop find?
+Assistant: Hop found a red kite.
+<|endoftext|>
+User: Anu has a paper boat. What does Anu have?
+Assistant: Anu has a paper boat.
+<|endoftext|>
+User: Anu has a toy train. What does Anu have?
+Assistant: Anu has a toy train.
+<|endoftext|>
+User: Isha felt scared. How did Isha feel?
+Assistant: Isha felt scared.
+<|endoftext|>
+User: Hop found a toy train in the park. What did Hop find?
+Assistant: Hop found a toy train.
+<|endoftext|>
+User: Pixel found an old map in the kitchen. Where was it?
+Assistant: It was in the kitchen.
+<|endoftext|>
+User: Bolt found a red kite in the kitchen. Where was it?
+Assistant: It was in the kitchen.
+<|endoftext|>
+User: Byte found a blue ball in the school yard. What did Byte find?
+Assistant: Byte found a blue ball.
+<|endoftext|>
+User: Kiwi found a blue ball in the library. Where was it?
+Assistant: It was in the library.
+<|endoftext|>
+User: Tom went to the library with Byte. Who went with Tom?
+Assistant: Byte went with Tom.
+<|endoftext|>
+User: Bolt found a toy train in the kitchen. What did Bolt find?
+Assistant: Bolt found a toy train.
+<|endoftext|>
+User: Tom went to the library with Hop. Who went with Tom?
+Assistant: Hop went with Tom.
+<|endoftext|>
+User: Zara felt sad. How did Zara feel?
+Assistant: Zara felt sad.
+<|endoftext|>
+User: Ben went to the library with Hop. Who went with Ben?
+Assistant: Hop went with Ben.
+<|endoftext|>
+User: Hop found a shiny key in the garden. Where was it?
+Assistant: It was in the garden.
+<|endoftext|>
+User: Anu felt worried. How did Anu feel?
+Assistant: Anu felt worried.
+<|endoftext|>
+User: Hop found a paper boat in the library. Where was it?
+Assistant: It was in the library.
+<|endoftext|>
+User: Tom went to the beach with Hop. Who went with Tom?
+Assistant: Hop went with Tom.
+<|endoftext|>
+User: Bolt found an old map in the beach. Where was it?
+Assistant: It was in the beach.
+<|endoftext|>
+User: Byte found a toy train in the park. Where was it?
+Assistant: It was in the park.
+<|endoftext|>
+User: Hop found an old map in the garden. Where was it?
+Assistant: It was in the garden.
+<|endoftext|>
+User: Pixel found a toy train in the library. What did Pixel find?
+Assistant: Pixel found a toy train.
+<|endoftext|>
+User: Anu has a shiny key. What does Anu have?
+Assistant: Anu has a shiny key.
+<|endoftext|>
+User: Pixel found a red kite in the kitchen. Where was it?
+Assistant: It was in the kitchen.
+<|endoftext|>
+User: Pixel found a red kite in the school yard. What did Pixel find?
+Assistant: Pixel found a red kite.
+<|endoftext|>
+User: Kiwi found a toy train in the kitchen. Where was it?
+Assistant: It was in the kitchen.
+<|endoftext|>
+User: Pixel found a paper boat in the school yard. What did Pixel find?
+Assistant: Pixel found a paper boat.
+<|endoftext|>
+User: Hop found a paper boat in the beach. Where was it?
+Assistant: It was in the beach.
+<|endoftext|>
+User: Bolt found a paper boat in the kitchen. What did Bolt find?
+Assistant: Bolt found a paper boat.
+<|endoftext|>
+User: Pixel found a shiny key in the library. What did Pixel find?
+Assistant: Pixel found a shiny key.
+<|endoftext|>
+User: Tom has a shiny key. What does Tom have?
+Assistant: Tom has a shiny key.
+<|endoftext|>
+User: Zara went to the park with Hop. Who went with Zara?
+Assistant: Hop went with Zara.
+<|endoftext|>
+User: Ravi went to the library with Kiwi. Who went with Ravi?
+Assistant: Kiwi went with Ravi.
+<|endoftext|>

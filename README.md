@@ -37,8 +37,8 @@ Python 3.12 or 3.13 is required. Package versions are pinned in `requirements.tx
 | Folder | What is in it |
 |---|---|
 | `lessons/` | One folder per lesson video (Ep 1 to Ep 7, and Ep 17), each with code, tests, `README.md`, `expected-output.md`, `quiz.md` and `quiz-answers.md` |
-| `projects/minigpt/` | Project 1 (Ep 8 and Ep 9) |
-| `projects/dotnet-office-ai/` | Project 2 (Ep 10 to Ep 13) |
+| `projects/minigpt/` | Project 1 (Ep 8 and Ep 9), plus LoRA and QLoRA added by hand in Ep 10 |
+| `projects/dotnet-office-ai/` | Project 2 (Ep 11 to Ep 13) |
 | `chat-app/` | FastAPI backend, Angular frontend and Docker files (Ep 14 to Ep 16) |
 | `quizzes/`, `assignments/` | Section quizzes, final exam and project assignments |
 | `tests/` | Repository-wide checks |

@@ -1,6 +1,8 @@
 # Project 2: DotNet Office AI
 
-An open-weight model fine-tuned with LoRA and QLoRA on an original instruction dataset. Built in Ep 10 to Ep 13.
+An open-weight model fine-tuned with LoRA and QLoRA on an original instruction dataset. Built in Ep 11 to Ep 13.
+
+The ideas come first in Ep 10, where LoRA and QLoRA are written by hand and added to our own MiniGPT: see `projects/minigpt/lora_from_scratch.py`, `quantize.py` and `memory_calc.py`.
 
 Jump to: [Ep 11](#ep-11-hugging-face-ecosystem-pick-load-and-run-an-open-weight-model)
 
