@@ -23,8 +23,8 @@ def test_no_large_or_weight_files_committed():
     banned = {".pt", ".pth", ".ckpt", ".safetensors", ".gguf", ".bin", ".onnx"}
     for path in ROOT.rglob("*"):
         # outputs/, data/raw/ and data/processed/ are git-ignored: scripts write results, downloads,
-        # token files and saved models there when you run them
-        ignored = {".git", ".venv", "outputs", "raw", "processed"}
+        # token files and saved models there when you run them; checkpoints/ holds models from train.py
+        ignored = {".git", ".venv", "outputs", "raw", "processed", "checkpoints"}
         if ignored & set(path.parts) or not path.is_file():
             continue
         assert path.suffix not in banned, f"weights file in repo: {path}"

@@ -2,6 +2,8 @@
 
 A small GPT-style model written from scratch in PyTorch, with no pretrained weights. Built in Ep 8 (data pipeline and model) and Ep 9 (training, generation and evaluation).
 
+Jump to: [Ep 8](#ep-8-minigpt-part-1-dataset-data-pipeline-and-model) · [Ep 9](#ep-9-minigpt-part-2-train-generate-evaluate)
+
 ## Ep 8: MiniGPT Part 1, Dataset, Data Pipeline and Model
 
 **Hardware tag: CPU.** No GPU is needed for this episode.
@@ -67,3 +69,54 @@ Folders that the scripts create and Git ignores: `data/raw/` (downloads), `data/
 ### Honest limits
 
 Ep 8 trains nothing: the model only proves that its shapes, loss and gradients are right, and it writes random tokens. Cleaning removes exact duplicates and near-exact ones (different capitals or spacing), but not stories that say the same thing in other words. TinyStories is synthetic text written by other language models, with a children's-story vocabulary, so MiniGPT will only ever write that kind of story.
+
+## Ep 9: MiniGPT Part 2, Train, Generate, Evaluate
+
+**Hardware tag: Colab.** Training MiniGPT-S needs a GPU: use `notebooks/ep09_train_minigpt.ipynb` on a free Google Colab T4 (Kaggle notebooks are a free backup). Everything also runs on a CPU with `--preset sample`.
+
+| What | With `--preset sample` (CPU) | With the TinyStories preset (GPU) |
+|---|---|---|
+| Training | 600 steps, under a minute on a laptop | 15,000 steps of 32 x 256 tokens; plan for one to two hours on a T4 (the log prints the real speed and an estimate after 100 steps) |
+| GPU memory | none | a 16 GB T4 is enough |
+| Disk | under 5 MB of checkpoints | `last.pt` about 250 MB (model + optimizer), `best.pt` about 85 MB, plus the Ep 8 files |
+| On a CPU only | yes | possible but not practical: on a 4-core laptop CPU one step took about 3.5 seconds, so 15,000 steps would take most of a day |
+
+### How to run it
+
+From this folder (`projects/minigpt`), after the Ep 8 steps:
+
+```bash
+python prepare_data.py --preset sample    # if you have not already
+python train.py --preset sample           # trains, saves checkpoints/sample/best.pt and last.pt
+python train.py --preset sample --stop-after 300   # stop early on purpose ...
+python train.py --preset sample --resume           # ... and carry on from last.pt
+python generate.py --preset sample        # the sampling experiments
+python generate.py --preset sample --prompt "Tom found a red box" --temperature 0.8 --top-k 40
+python evaluate.py --preset sample        # perplexity and the sample review
+python common_bugs.py                     # six common training bugs, each made on purpose
+pytest
+```
+
+On Colab, the notebook runs the same scripts with the TinyStories preset and keeps the checkpoints on your Google Drive, so a disconnect loses nothing: run the setup cells again and resume.
+
+Each script prints its report and saves it in `outputs/`: `train_<preset>.txt`, `train_history_<preset>.csv`, `loss_curves_<preset>.png`, `generate_<preset>.txt`, `evaluate_<preset>.txt`, `sample_review_<preset>.md` and `common_bugs.txt`. See `docs/ep09-expected-output.md` for real output.
+
+### What each new file does
+
+| File | What it is |
+|---|---|
+| `config.py` | Now also `TrainSettings` (steps, warmup, learning rates, weight decay, clipping, mixed precision, how often to log and evaluate) for each preset |
+| `train.py` | The training loop: warmup and cosine learning rate, AdamW with weight decay on matrices only, mixed precision (bf16, or fp16 with a GradScaler), gradient clipping, evaluation on fixed batches, checkpoints (`last.pt` to resume, `best.pt` to use), exact resume, loss curves |
+| `generate.py` | `next_token_probs` (temperature, top-k, top-p, greedy) and `generate` (crops to the context, stops at `<|end|>`), plus the sampling experiments |
+| `evaluate.py` | Loss and perplexity on the whole validation set next to a unigram model and an even guess, and a sample review with a form to fill in |
+| `common_bugs.py` | Six bugs made on purpose on the sample preset: targets not shifted, no `zero_grad()`, a far too high learning rate, measuring with dropout on, going past the context length, decoding with another tokenizer |
+| `notebooks/ep09_train_minigpt.ipynb` | Train, generate and evaluate MiniGPT-S on Google Colab |
+| `tests/test_ep09_minigpt.py` | Tests for the schedule, the optimizer groups, training, exact resume, the tokenizer check, sampling and evaluation |
+| `docs/ep09-*` | Expected output, quiz and answer key for Ep 9 |
+
+`checkpoints/` is created by `train.py` and ignored by Git. Never commit model weights.
+
+### Honest limits
+
+MiniGPT-S writes short children's stories in simple English, because that is all it has read. It has no knowledge of the world, cannot follow instructions or answer questions, loses track of names and objects in longer stories, and sometimes repeats itself or misspells a word. Its context is 256 tokens, so it cannot remember anything before that. Perplexity measures how well it predicts TinyStories-style text, not whether its stories are good, which is why `evaluate.py` also asks you to read and mark five stories. It does not compare with ChatGPT, Claude or any large model; turning a base model into an assistant is Part D of the course.
+
