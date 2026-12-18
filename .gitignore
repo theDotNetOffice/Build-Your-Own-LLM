@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Editors
+.vscode/
+.idea/
+*.code-workspace
+.DS_Store
+Thumbs.db
+
+# Script results (each lesson writes its own outputs/ folder when you run it)
+outputs/
+
+# Never commit data, weights, adapters, keys or personal data
+data/raw/
+data/processed/
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.gguf
+*.onnx
+checkpoints/
+wandb/
+runs/
+projects/dotnet-office-ai/adapters/*
+!projects/dotnet-office-ai/adapters/.gitkeep
+.env
+.env.*
+*.key
+secrets*
+
+# Angular / Node
+node_modules/
+dist/
+.angular/
