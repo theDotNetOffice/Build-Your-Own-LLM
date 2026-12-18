@@ -1,0 +1,48 @@
+Monday stand-up. Priya fixed the failing build on the invoice service. The build was failing because a test used the local time zone. She changed the test to use UTC, and the build passed again.
+Ravi is still working on the login page. The login page loads slowly because it calls the user service three times. He will cache the user profile and test the page again after lunch.
+Anita reviewed the pull request for the payment service. She asked for two more unit tests and a clearer name for the retry method.
+The release is planned for Thursday. Before the release, every service must build, every test must pass, and the deployment checklist must be signed off.
+Tuesday stand-up. The invoice service builds and deploys cleanly now. Priya added a health check endpoint so the deployment script can wait until the service is ready.
+Ravi cached the user profile. The login page now loads in under one second. He added a test that fails if the page calls the user service more than once.
+Anita merged the payment service changes. The retry method is now called RetryWithBackoffAsync, and it waits a little longer after each failed attempt.
+Karthik started on the reporting dashboard. The dashboard reads monthly invoices from the database and draws a chart for each customer.
+Wednesday stand-up. The nightly build failed at 2 AM. The error said the database migration could not find the reports table. Karthik had renamed the table but forgot to update the migration.
+Karthik fixed the migration and reran the nightly build. The build passed, and the reporting dashboard now shows real invoice totals.
+Priya is writing the release notes. The release notes list every new feature, every fixed bug, and every known problem.
+Ravi found a bug in the date picker. If you pick the last day of February, the form shows the first day of March. He wrote a failing test first, then fixed the bug, then watched the test pass.
+Anita is reviewing the deployment checklist. The checklist has twelve steps, from backing up the database to checking the logs after the release.
+Thursday release day. The team met at 10 AM. Every service built, every test passed, and the deployment started at 11 AM.
+The invoice service deployed first, then the payment service, then the user service, and finally the reporting dashboard.
+After the deployment, Anita checked the logs. There were no errors, but the payment service logged a warning about a slow database query.
+Karthik looked at the slow query. It was missing an index on the customer id column. He added the index in a new migration, and the query became forty times faster.
+Friday retrospective. What went well: the release was calm, the checklist worked, and nobody had to stay late.
+What could be better: the nightly build failed twice this week, and both times the cause was a database migration.
+Action items: add a migration test to the build, review migrations in every pull request, and run the nightly build against a copy of the real database.
+New sprint planning. The team will build a customer portal. Customers will log in, download their invoices, and update their payment details.
+The portal needs a new API. The API will have endpoints for invoices, payments and customer profiles. Every endpoint needs authentication and unit tests.
+Priya will design the API. Ravi will build the login flow for the portal. Anita will write the payment endpoints. Karthik will build the invoice download feature.
+Priya shared the first API design. Each endpoint returns JSON, uses clear names, and returns a helpful error message when something goes wrong.
+Ravi asked whether the portal should reuse the login page from the main app. The team agreed to reuse the login service but build a new, simpler login page.
+Anita wrote the first payment endpoint. It validates the card details, calls the payment provider, and saves the payment in the database.
+Karthik built the invoice download feature. Customers can download any invoice as a PDF file. The file name includes the invoice number and the invoice date.
+Code review notes. Use async and await for every database call. Do not catch an exception unless you can handle it. Log the error with enough detail to find the cause later.
+Keep methods short. If a method does three things, split it into three methods with clear names. A good name saves a comment.
+Write the test before you fix the bug. A failing test proves the bug exists, and a passing test proves the fix works.
+Mid-sprint update. The customer portal API has nine endpoints. Seven endpoints are done and tested. Two endpoints are waiting for review.
+The login flow works in the test environment. Ravi added a password reset feature, which sends a reset link that expires after thirty minutes.
+The payment endpoints passed the security review. The reviewer asked for rate limiting on the payment endpoint, so a customer cannot try a card a hundred times a minute.
+Anita added rate limiting. Each customer can make ten payment attempts per minute. After that, the API returns an error and asks them to wait.
+Karthik noticed that large invoices took eight seconds to download. He moved the PDF generation to a background job, and now the download starts in under a second.
+Support ticket 4521. A customer says the invoice total does not match the payment total. Priya checked the data and found that a discount was applied to the invoice but not to the payment.
+Priya fixed the discount bug, added a test for invoices with discounts, and replied to the customer with the corrected invoice.
+Support ticket 4533. A customer cannot log in after resetting the password. Ravi found that the reset link was marked as used before the new password was saved.
+Ravi fixed the order of the steps, so the link is marked as used only after the new password is saved. He added a test for the whole reset flow.
+Onboarding notes for new developers. Clone the repository, open the solution in your editor, and run the build script. The script restores packages, builds every project, and runs the tests.
+If the build fails on your machine, check that you have the right SDK version. The required version is written in the global settings file at the root of the repository.
+Run the tests often. A test that takes more than one second should be marked as slow, so the quick tests can run on every save.
+Every pull request needs one review and a green build. Small pull requests are reviewed faster, so keep each change focused on one thing.
+Sprint review. The customer portal is ready for the first customers. Customers can log in, download invoices, update payment details and reset their passwords.
+The team showed the portal to the product owner. The product owner asked for one more feature: a monthly email that tells customers when a new invoice is ready.
+Priya will build the monthly email. It will run as a background job on the first day of every month and send one email to each customer with a new invoice.
+Final release of the sprint. Every service built, every test passed, and the portal deployed without errors. The logs were clean, and the first customer logged in at 9 AM.
+The team celebrated with coffee and cake. Next sprint, they will improve the reporting dashboard and add search to the customer portal.
