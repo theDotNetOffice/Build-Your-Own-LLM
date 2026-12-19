@@ -118,7 +118,7 @@ def key_words(question: str) -> set[str]:
     """The content words of a question, lower case, with a plural 's' removed: 'What are records?' -> {'record'}."""
     text = re.sub(r"\blarge language models?\b|\bllms?\b", " ", question.lower())   # in every AI question
     words = re.findall(r"[a-z0-9#+<>]+", text)
-    return {w[:-1] if w.endswith("s") and len(w) > 3 else w for w in words if w not in STOP_WORDS}
+    return {w[:-1] if w.endswith("s") and not w.endswith("ss") and len(w) > 3 else w for w in words if w not in STOP_WORDS}
 
 
 def similarity(a: set[str], b: set[str]) -> float:
