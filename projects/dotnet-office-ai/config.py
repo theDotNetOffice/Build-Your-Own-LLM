@@ -2,6 +2,9 @@
 DotNet Office AI project settings (Project 2). Every name, number and path lives here,
 so Ep 11 to Ep 16 all use the same model, the same system prompt and the same test set.
 
+Ep 12 adds SOURCE_DIR, PROCESSED_DIR, TOPICS, VALID_FRACTION, SFT_MAX_TOKENS and IGNORE_INDEX
+(the instruction dataset and how it is prepared for training).
+
 Ep 11 uses:
   MODEL_ID        the open-weight model we picked (see pick_model.py for why)
   SYSTEM_PROMPT   the instruction every chat starts with (the same before and after fine-tuning)
@@ -18,6 +21,16 @@ PROJECT_DIR = Path(__file__).resolve().parent
 DATA_DIR = PROJECT_DIR / "data"
 EVAL_FILE = DATA_DIR / "eval" / "heldout_questions.jsonl"   # the 50 test questions: NEVER train on these
 OUTPUT_DIR = PROJECT_DIR / "outputs"                         # every script writes its report here
+
+# Ep 12: our own instruction dataset
+SOURCE_DIR = DATA_DIR / "source"          # the Q&A pairs we write and review, one Markdown file per topic
+PROCESSED_DIR = DATA_DIR / "processed"    # built files (not committed to Git): rebuild them with the scripts
+TRAIN_FILE = PROCESSED_DIR / "train.jsonl"
+VALID_FILE = PROCESSED_DIR / "valid.jsonl"   # our eval split: eval loss in Ep 13 (NOT the 50 held-out questions)
+TOPICS = ["C#", ".NET", "ASP.NET Core", "Angular", "SQL", "System Design", "AI basics"]
+VALID_FRACTION = 0.10      # 10% of each topic goes to the eval split
+SFT_MAX_TOKENS = 1024      # longest example we keep: QLoRA on a 16 GB T4 is planned for 1,024 tokens or fewer
+IGNORE_INDEX = -100        # label value PyTorch's cross-entropy skips: "no loss on this token"
 
 # The base model for Project 2. Licence Apache-2.0, not gated (checked on its model card, 18 Dec 2026).
 MODEL_ID = "Qwen/Qwen3-4B-Instruct-2507"
