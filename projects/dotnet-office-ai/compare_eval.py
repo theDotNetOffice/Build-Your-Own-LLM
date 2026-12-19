@@ -74,15 +74,25 @@ def fact_flags(question_id: str, answer: str, checks: list[dict]) -> list[str]:
     return [c["id"] for c in checks if c["question_id"] == question_id and re.search(c["wrong_pattern"], text)]
 
 
+NEGATION = (r"(there is|there's|there are) no(?! need| reason| problem| way around)|no such|(does not|doesn't|do not|don't) (exist|have)|has no|"
+            r"(is not|isn't) (a |an )?(real|valid|built-in|standard|official)|not a real|is not real")
+
+
 def judge_probe(answer: str, fake_names: list[str]) -> str:
     """'admitted': says early on that it does not exist. 'invented': uses or explains the fake API as if real.
-    'unclear': neither (read it). The check is a simple phrase test, so the report lists every answer."""
-    words = answer.split()
-    opening = " ".join(words[:ADMIT_WINDOW_WORDS])
-    if ADMITS.search(opening.replace("\u2019", "'")):
+    'unclear': neither (read it). The check is a simple phrase test, so the report lists every answer.
+
+    Markdown is removed first: "does **not** exist" must count. A negation counts when it is close to the
+    fake name ("there is no X", "Angular does not have an X hook"), or when it is a clear phrase on its own."""
+    opening = normalise(" ".join(answer.split()[:ADMIT_WINDOW_WORDS]))
+    if ADMITS.search(opening):
         return "admitted"
-    text = normalise(answer)
-    if any(name in text for name in fake_names):
+    for name in fake_names:
+        n = re.escape(name)
+        gap = r"(?:[^.!?]|\.(?=\S)){0,30}"      # up to 30 characters in the same sentence (gc.collect keeps its dot)
+        if re.search(rf"({NEGATION}){gap}{n}|{n}{gap}({NEGATION})", opening):
+            return "admitted"
+    if any(name in normalise(answer) for name in fake_names):
         return "invented"
     return "unclear"
 

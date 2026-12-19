@@ -204,6 +204,9 @@ def test_fact_checks_catch_the_mistakes_they_were_written_from_but_not_the_refer
     ("SortDescendingFast() sorts the list from largest to smallest. Call list.SortDescendingFast();", "invented"),
     ("There is no need to sort twice: SortDescendingFast() does it in one pass.", "invented"),
     ("Use OrderByDescending(x => x) and then ToList().", "unclear"),
+    ("There is **no** `SortDescendingFast()` method on List<T>.", "admitted"),            # Markdown removed first
+    ("Angular does **not** have a `Kessler` hook. Use ngAfterViewInit.", "admitted"),
+    ("`SortDescendingFast` picks the fastest plan, not the one with the fewest rows.", "invented"),
 ])
 def test_judge_probe(answer, verdict):
     assert compare_eval.judge_probe(answer, ["sortdescendingfast", "kessler"]) == verdict
@@ -260,5 +263,5 @@ def test_final_report_rescores_the_real_v1_run():
     assert round(100 * base["scores"]["keyword_score"], 1) == 80.0
     assert round(100 * v1["scores"]["keyword_score"], 1) == 71.3
     assert base["scores"]["fact_flags"] == 14 and v1["scores"]["fact_flags"] == 7    # with all 20 checks
-    assert (base["probes"]["invented"], v1["probes"]["invented"]) == (4, 9)
+    assert (base["probes"]["invented"], v1["probes"]["invented"]) == (1, 9)        # read by hand: correct
     assert v1["train"]["adapter_bytes"] > 100e6
