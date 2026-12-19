@@ -1,0 +1,128 @@
+Ep 13: fine-tune Qwen/Qwen3-4B-Instruct-2507 with QLoRA (4-bit base + LoRA), adapter 'v1'
+
+1. Training data (from Ep 12)
+   train     : 564 examples, 125,115 tokens, 75,538 answer tokens trained on, longest 291
+   validation: 63 examples, 13,725 tokens, 8,251 answer tokens trained on, longest 268
+
+2. Load the base model
+   GPU: Tesla T4, 15.6 GB, compute capability 7.5 -> float16
+   loaded in 110 s, GPU memory used by the 4-bit weights: 2.68 GB
+
+3. Add LoRA adapters (PEFT)
+   rank r = 16, alpha = 32 (scale alpha / r = 2), dropout = 0.05
+   target modules: down_proj, gate_proj, k_proj, o_proj, q_proj, up_proj, v_proj
+   example layer -> q_proj: base weight 4096 x 2560 (frozen), A (16, 2560), B (4096, 16)
+   trainable parameters: 33,030,144 of 4,055,498,240 (0.81%)
+
+4. Before training
+   eval loss on the validation split, before any training: 3.2908 (perplexity 26.87)
+
+5. Train (TRL SFTTrainer): 2 epochs, 4 x 4 = 16 examples per step, about 36 steps per epoch, learning rate 0.0002 (cosine, 4 warmup steps)
+   step   2: training loss 3.1810
+   step   4: training loss 2.6582
+   step   6: training loss 2.0583
+   step   8: training loss 1.8253   eval loss 1.8636
+   step  10: training loss 1.9408
+   step  12: training loss 1.7296
+   step  14: training loss 1.7012
+   step  16: training loss 1.7180   eval loss 1.6826
+   step  18: training loss 1.5838
+   step  20: training loss 1.5966
+   step  22: training loss 1.6758
+   step  24: training loss 1.5333   eval loss 1.6181
+   step  26: training loss 1.6091
+   step  28: training loss 1.6973
+   step  30: training loss 1.5244
+   step  32: training loss 1.5654   eval loss 1.5841
+   step  34: training loss 1.6739
+   step  36: training loss 1.6536
+   step  38: training loss 1.4788
+   step  40: training loss 1.3830   eval loss 1.5650
+   step  42: training loss 1.3830
+   step  44: training loss 1.3776
+   step  46: training loss 1.5078
+   step  48: training loss 1.4440   eval loss 1.5552
+   step  50: training loss 1.3819
+   step  52: training loss 1.4394
+   step  54: training loss 1.3966
+   step  56: training loss 1.3544   eval loss 1.5521
+   step  58: training loss 1.3094
+   step  60: training loss 1.4271
+   step  62: training loss 1.3936
+   step  64: training loss 1.2067   eval loss 1.5509
+   step  66: training loss 1.2932
+   step  68: training loss 1.3661
+   step  70: training loss 1.2953
+   step  72: training loss 1.4212   eval loss 1.5498
+   steps: 72, time: 12.9 min, average training loss: 1.6051
+   eval loss: 3.2908 before -> 1.5498 after (perplexity 26.87 -> 4.71); lowest 1.5498 at step 72
+   peak GPU memory during training: 4.64 GB
+
+6. Save the adapter
+   v1/README.md                        0.0 MB
+   v1/adapter_config.json              0.0 MB
+   v1/adapter_model.safetensors      132.2 MB
+   total 132.2 MB; the base model in 16 bits is about 8.1 GB (61 times bigger)
+
+7. First look: adapter off (base) vs on (fine-tuned), greedy, max 200 new tokens
+   Q: In one sentence, what is ASP.NET Core?
+   BEFORE (79 words):
+     | ASP.NET Core is a high-performance, cross-platform framework for building modern, cloud-ready web applications with C#.
+     | 
+     | Key points:
+     | - Built for speed and scalability
+     | - Runs on Windows, Linux, and macOS
+     | - Supports both web and API applications
+     | - Fully open-source and part of the .NET ecosystem
+     | 
+     | Example use case:
+     | ```csharp
+     | // Simple ASP.NET Core controller
+     | [ApiController]
+     | [Route("api/[controller]")]
+     | public class ValuesController : ControllerBase
+     | {
+     |     [HttpGet]
+     |     public IActionResult Get() => Ok(new { message = "Hello from ASP.NET Core!" });
+     | }
+     | ```
+   AFTER (89 words):
+     | ASP.NET Core is a cross-platform, high-performance framework for building modern web apps and services in C# and F#.
+     | 
+     | - It runs on Windows, Linux and macOS, and supports containers and serverless.
+     | - It is modular, so you only add the parts you need, such as SignalR, Identity, gRPC or SignalR.
+     | - It uses dependency injection, configuration, logging and built-in HTTPS by default.
+     | - It is the foundation for ASP.NET Core Web API, Razor Pages and Razor Class Library.
+     | 
+     | The framework is open source and released under the MIT license.
+
+   Q: Explain the difference between a process and a thread to a junior developer.
+   BEFORE (148 words):
+     | **Direct Answer:**  
+     | A **process** is an independent program or application running on the system (like a browser or a calculator). A **thread** is a single unit of execution *within* a process — it's like a worker inside that program.
+     | 
+     | ---
+     | 
+     | **Key Differences:**
+     | 
+     | | Feature               | Process                          | Thread                          |
+     | |----------------------|----------------------------------|---------------------------------|
+     | | Resource Usage       | Uses its own memory and resources | Shares memory with other threads in the same process |
+     | | Performance          | Heavier, slower to create       | Lighter, faster to create and switch |
+     | | Isolation            | Fully isolated from other processes | Can crash or affect other threads in same process |
+     | | Example              | Chrome browser                  | A single tab or background task in Chrome |
+     | 
+     | ---
+     | 
+     | **Simple Analogy:**  
+     | Think of a process as a **car**. Each car has its own engine, fuel, and space.  
+     | A thread is like a **driver inside that car**
+   AFTER (101 words):
+     | A process is an independent program with its own memory space, while a thread is a lightweight unit of work inside that process.
+     | 
+     | - One process can have many threads, and threads share the process's memory and files.
+     | - Threads are cheaper to create and stop than processes, so many web servers use many threads per process.
+     | - Threads can block each other, so long-running work such as file I/O or database calls should run on a separate thread pool.
+     | - In .NET, `Task.Run` creates a thread pool thread, and `Task.Factory.StartNew` lets you choose the thread pool or a single thread.
+
+Total time: 16.5 min

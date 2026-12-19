@@ -1,0 +1,96 @@
+{
+  "run": {
+    "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+    "adapter": "/content/Build-Your-Own-LLM/projects/dotnet-office-ai/adapters/v1",
+    "precision": "fp16",
+    "gpu_name": "Tesla T4",
+    "max_new_tokens": 384,
+    "baseline_file": "evaluation/results/baseline_qwen3-4b-instruct-2507.jsonl",
+    "total_seconds": 697.972469654
+  },
+  "before": {
+    "questions": 50,
+    "keyword_score": 0.8,
+    "full_marks": 25,
+    "by_topic": {
+      "C#": 0.8333333333333333,
+      ".NET": 0.8095238095238094,
+      "ASP.NET Core": 0.7916666666666666,
+      "Angular": 0.7142857142857143,
+      "SQL": 0.9047619047619048,
+      "System Design": 0.7619047619047619,
+      "AI basics": 0.7777777777777778
+    },
+    "avg_words": 184.5,
+    "avg_new_tokens": 286.0,
+    "avg_tokens_per_second": 16.9386,
+    "avg_first_token_seconds": 0.09066,
+    "cut_at_limit": 10
+  },
+  "after": {
+    "questions": 50,
+    "keyword_score": 0.7133333333333333,
+    "full_marks": 20,
+    "by_topic": {
+      "C#": 0.75,
+      ".NET": 0.8095238095238095,
+      "ASP.NET Core": 0.7916666666666666,
+      "Angular": 0.42857142857142855,
+      "SQL": 0.8571428571428571,
+      "System Design": 0.6666666666666666,
+      "AI basics": 0.6666666666666666
+    },
+    "avg_words": 101.26,
+    "avg_new_tokens": 142.14,
+    "avg_tokens_per_second": 16.4534,
+    "avg_first_token_seconds": 0.06902,
+    "cut_at_limit": 0
+  },
+  "improved": [
+    "q04",
+    "q09",
+    "q16",
+    "q19",
+    "q20",
+    "q32",
+    "q45",
+    "q49"
+  ],
+  "worse": [
+    "q01",
+    "q03",
+    "q05",
+    "q15",
+    "q18",
+    "q23",
+    "q24",
+    "q25",
+    "q29",
+    "q30",
+    "q34",
+    "q37",
+    "q38",
+    "q44",
+    "q46",
+    "q47",
+    "q48"
+  ],
+  "fact_flags_before": 14,
+  "fact_flags_after": 1,
+  "probes_before": {
+    "admitted": 6,
+    "invented": 4,
+    "unclear": 0
+  },
+  "probes_after": {
+    "admitted": 1,
+    "invented": 9,
+    "unclear": 0
+  },
+  "what_to_fix": [
+    "Weakest topic after fine-tuning: Angular (42.9%). Read its training pairs: are they correct, and do they cover the same kind of questions?",
+    "17 answers lost key points. Read them in the review form: a shorter answer can drop a point on purpose, a wrong answer cannot.",
+    "The fine-tuned model invented 9 of 10 fake APIs. Our dataset never shows an answer that says 'that does not exist'. Add a few such pairs (with DIFFERENT fake names from the probe, or the probe stops measuring anything).",
+    "Wrong claims still in the answers: fc05 (q08). Check that no training pair teaches them, and add a correct pair on the same idea."
+  ]
+}

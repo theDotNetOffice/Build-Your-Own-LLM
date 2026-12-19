@@ -7,6 +7,7 @@ whole path offline: PEFT LoRA -> TRL SFTTrainer -> save the adapter -> load it a
 import json
 import os
 import sys
+from collections import defaultdict
 from pathlib import Path
 
 import pytest
@@ -16,12 +17,14 @@ os.environ.setdefault("HF_HUB_OFFLINE", "1")   # the tests never download anythi
 
 PROJECT = Path(__file__).resolve().parents[1]
 for name in [m for m in sys.modules if m.split(".")[0] in ("config", "prepare_sft", "build_dataset", "finetune",
-                                                            "compare_eval", "baseline_eval", "hf_inference")]:
+                                                            "compare_eval", "baseline_eval", "hf_inference",
+                                                            "final_report")]:
     if not str(getattr(sys.modules[name], "__file__", "") or "").startswith(str(PROJECT)):
         del sys.modules[name]
 sys.path.insert(0, str(PROJECT))
 import compare_eval  # noqa: E402
 import config  # noqa: E402
+import final_report  # noqa: E402
 import finetune  # noqa: E402
 import prepare_sft  # noqa: E402
 
@@ -179,16 +182,19 @@ def test_loss_history_split():
 
 
 # ----------------------------------------------------------------------------- hallucination checks
-def test_fact_checks_catch_the_baseline_mistakes_but_not_the_references():
+def test_fact_checks_catch_the_mistakes_they_were_written_from_but_not_the_references():
     checks = read_jsonl(config.FACT_CHECKS_FILE)
     questions = {r["id"]: r for r in read_jsonl(config.EVAL_FILE)}
-    baseline = {r["id"]: r for r in read_jsonl(config.RESULTS_DIR / "baseline_qwen3-4b-instruct-2507.jsonl")}
-    fired = set()
+    answers = {"base": {r["id"]: r for r in read_jsonl(config.RESULTS_DIR / "baseline_qwen3-4b-instruct-2507.jsonl")},
+               "v1": {r["id"]: r for r in read_jsonl(config.RESULTS_DIR / "v1" / "after_v1.jsonl")}}
+    fired = defaultdict(set)
     for qid, q in questions.items():
         assert compare_eval.fact_flags(qid, q["reference"], checks) == []      # a correct answer is never flagged
-        fired |= set(compare_eval.fact_flags(qid, baseline[qid]["answer"], checks))
-    assert fired == {c["id"] for c in checks}         # each check was written from a real base-model mistake
-    assert all(c["question_id"] in questions for c in checks)
+        for run, rows in answers.items():
+            fired[run] |= set(compare_eval.fact_flags(qid, rows[qid]["answer"], checks))
+    for c in checks:   # each check was written from a real mistake in that run's answers
+        assert c["id"] in fired[c["found_in"]], c
+        assert c["question_id"] in questions
 
 
 @pytest.mark.parametrize("answer, verdict", [
@@ -206,7 +212,8 @@ def test_judge_probe(answer, verdict):
 def test_fake_apis_appear_nowhere_in_the_training_data_or_the_test():
     probes = read_jsonl(config.PROBES_FILE)
     assert len(probes) == 10 and {p["topic"] for p in probes} >= set(config.TOPICS)
-    text = " ".join(p.read_text(encoding="utf-8").lower() for p in config.SOURCE_DIR.glob("*.md"))
+    files = list(config.SOURCE_DIR.glob("*.md")) + list(config.FIXES_DIR.glob("*.md"))
+    text = " ".join(p.read_text(encoding="utf-8").lower() for p in files)
     text += " " + config.EVAL_FILE.read_text(encoding="utf-8").lower()
     for p in probes:
         for name in p["fake_names"]:
@@ -233,3 +240,25 @@ def test_compare_eval_end_to_end(trained, monkeypatch):
     for text in ("Keyword score", "Fact checks", "Fake-API probe", "What to fix next"):
         assert text in report
     assert "Before (base)" in (out / "eval_t1_review.md").read_text(encoding="utf-8")
+
+
+# ----------------------------------------------------------------------------- the v2 data fix and the final report
+def test_fix_pairs_pass_the_rules_go_to_train_only_and_keep_validation_the_same(tmp_path):
+    before = build_dataset.build(config.SOURCE_DIR, config.EVAL_FILE, tmp_path / "v1")
+    after = build_dataset.build(config.SOURCE_DIR, config.EVAL_FILE, tmp_path / "v2", fixes_dir=config.FIXES_DIR)
+    assert after["fixes_read"] == after["fixes_added"] == 35                  # 5 per topic, none rejected
+    assert after["valid_ids"] == before["valid_ids"]                          # eval loss stays comparable
+    assert (tmp_path / "v1" / "valid.jsonl").read_bytes() == (tmp_path / "v2" / "valid.jsonl").read_bytes()
+    fixes = {p.id for p in after["train"] if p.id.startswith("fix-")}
+    assert len(fixes) == 35 and len(after["train"]) == len(before["train"]) + 35
+    assert {p.topic for p in after["train"] if p.id.startswith("fix-")} == set(config.TOPICS)
+
+
+def test_final_report_rescores_the_real_v1_run():
+    data = final_report.build(["v1"])
+    base, v1 = data["columns"]["base"], data["columns"]["v1"]
+    assert round(100 * base["scores"]["keyword_score"], 1) == 80.0
+    assert round(100 * v1["scores"]["keyword_score"], 1) == 71.3
+    assert base["scores"]["fact_flags"] == 14 and v1["scores"]["fact_flags"] == 7    # with all 20 checks
+    assert (base["probes"]["invented"], v1["probes"]["invented"]) == (4, 9)
+    assert v1["train"]["adapter_bytes"] > 100e6

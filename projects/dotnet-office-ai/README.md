@@ -149,7 +149,14 @@ python compare_eval.py                                  # before vs after on the
 pytest                                                  # tests: a tiny random model, no download
 ```
 
-After fixing weak training data, train and test a second adapter with `python finetune.py --name v2` and `python compare_eval.py --name v2`.
+Run 2 (fix the weak data, retrain, final report) is `notebooks/ep13_run2_fix_retrain.ipynb`, or:
+
+```bash
+python data/build_dataset.py --fixes && python prepare_sft.py   # adds the 35 pairs in data/fixes/ to train
+python finetune.py --name v2                                    # the same settings, only the data changed
+python compare_eval.py --name v2
+python final_report.py                                          # base, v1 and v2 side by side
+```
 
 ### What each file does
 
@@ -157,11 +164,14 @@ After fixing weak training data, train and test a second adapter with `python fi
 |---|---|
 | `finetune.py` | Loads the base model in 4 bits, adds LoRA with PEFT, measures the eval loss before training, trains with TRL, saves only the adapter, draws the loss curves and compares two answers with the adapter off and on |
 | `compare_eval.py` | Asks the 50 held-out questions with the same settings as the Ep 11 baseline, then compares scores by topic and per question, runs the fact checks and the fake-API probe, and writes the report and a side-by-side review form |
-| `data/eval/fact_checks.jsonl` | 14 wrong claims we found by reading the base model's Ep 11 answers, each with the correct fact: does the fine-tuned model still make them? |
+| `final_report.py` | Reads the saved answers of the base model and every adapter, scores them all with today's checks, and writes `outputs/eval_report.md` |
+| `data/fixes/*.md` | Run 2's data fix: 35 pairs (5 per topic) that answer "that does not exist" or correct a wrong idea in the question. Added to the training split only |
+| `data/eval/fact_checks.jsonl` | Wrong claims found by reading real answers (14 from the base model in Ep 11, 6 from the first fine-tune), each with the correct fact |
 | `data/eval/fake_api_probes.jsonl` | 10 questions about methods, hooks and techniques that do not exist: a good answer says so, a hallucination explains how to use them |
-| `evaluation/results/` | The real Ep 11 baseline answers from Colab, so the comparison needs no second baseline run (your own `outputs/baseline_*.jsonl` is used first if you have one) |
+| `evaluation/results/` | Real Colab runs: the Ep 11 baseline answers and the v1 fine-tune's answers, report and loss curve (your own files in `outputs/` are used first if you have them) |
 | `config.py` | Adds the Ep 13 settings: the LoRA config, the training settings and the new file paths |
-| `notebooks/ep13_finetune_and_compare.ipynb` | The whole episode on Google Colab |
+| `notebooks/ep13_finetune_and_compare.ipynb` | Run 1 on Google Colab: train v1 and compare |
+| `notebooks/ep13_run2_fix_retrain.ipynb` | Run 2 on Google Colab: retrain with the fix pairs, compare, final report, keep the adapter on Google Drive |
 | `tests/test_ep13_finetune.py` | Tests with a tiny Qwen3 model: trainable parameter count, a short TRL run, adapter off = base model, merged = unmerged, the fact checks and the probe |
 
 ### Outputs

@@ -190,23 +190,30 @@ def write_jsonl(path: Path, rows: list[dict]) -> None:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
 
 
-def build(source_dir: Path, heldout_file: Path, out_dir: Path, fraction: float = config.VALID_FRACTION) -> dict:
+def build(source_dir: Path, heldout_file: Path, out_dir: Path, fraction: float = config.VALID_FRACTION,
+          fixes_dir: Path | None = None) -> dict:
+    """fixes_dir (Ep 13): extra pairs written after testing the first fine-tune. They pass the same rules and
+    guards, and all of them go to TRAIN, so the validation split stays exactly the same as before."""
     pairs = read_source(source_dir)
-    for p in pairs:
+    fixes = read_source(fixes_dir) if fixes_dir else []
+    for p in pairs + fixes:
         p.problems = check_quality(p)
-    closest = guard(pairs, load_heldout(heldout_file))
+    closest = guard(pairs + fixes, load_heldout(heldout_file))
     good = [p for p in pairs if not p.problems]
-    rejected = [p for p in pairs if p.problems]
+    good_fixes = [p for p in fixes if not p.problems]
+    rejected = [p for p in pairs + fixes if p.problems]
     train, valid = split(good, fraction)
+    train = train + good_fixes
     write_jsonl(out_dir / "train.jsonl", [to_chat(p) for p in train])
     write_jsonl(out_dir / "valid.jsonl", [to_chat(p) for p in valid])
     write_jsonl(out_dir / "rejected.jsonl", [{"id": p.id, "question": p.question, "problems": p.problems}
                                              for p in rejected])
-    words = sorted(len(p.answer.split()) for p in good)
+    words = sorted(len(p.answer.split()) for p in good + good_fixes)
     return {
         "pairs_read": len(pairs), "good": len(good), "rejected": rejected, "train": train, "valid": valid,
+        "fixes_read": len(fixes), "fixes_added": len(good_fixes),
         "closest": closest[:5], "answer_words": words,
-        "with_code": sum("```" in p.answer for p in good),
+        "with_code": sum("```" in p.answer for p in good + good_fixes),
         "train_ids": {p.id for p in train}, "valid_ids": {p.id for p in valid},
     }
 
@@ -221,6 +228,10 @@ def report(r: dict) -> str:
         f"Pairs read from data/source/   : {r['pairs_read']}",
         f"Passed every quality rule      : {r['good']}",
         f"Rejected (see rejected.jsonl)  : {len(r['rejected'])}",
+    ]
+    if r.get("fixes_read"):
+        lines.append(f"Ep 13 fix pairs (data/fixes/) : {r['fixes_read']} read, {r['fixes_added']} added to train only")
+    lines += [
         "",
         f"{'Topic':<16}{'train':>7}{'valid':>7}",
     ]
@@ -231,8 +242,8 @@ def report(r: dict) -> str:
         lines += ["",
                   f"Answer length in words: shortest {words[0]}, median {words[len(words) // 2]}, "
                   f"longest {words[-1]}",
-                  f"Answers with a code example: {r['with_code']} of {r['good']} "
-                  f"({100 * r['with_code'] / r['good']:.0f}%)"]
+                  f"Answers with a code example: {r['with_code']} of {len(words)} "
+                  f"({100 * r['with_code'] / len(words):.0f}%)"]
     lines += ["", "Closest training questions to the 50 held-out test questions "
               f"(rejected at {HELDOUT_SIMILARITY:.2f} or more):"]
     for p, tid, s in r["closest"]:
@@ -249,8 +260,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Build the Ep 12 instruction dataset from data/source/*.md")
     parser.add_argument("--source", type=Path, default=config.SOURCE_DIR)
     parser.add_argument("--out", type=Path, default=config.PROCESSED_DIR)
+    parser.add_argument("--fixes", action="store_true",
+                        help="Ep 13: also add the fix pairs in data/fixes/ (to train only)")
     args = parser.parse_args()
-    result = build(args.source, config.EVAL_FILE, args.out)
+    result = build(args.source, config.EVAL_FILE, args.out, fixes_dir=config.FIXES_DIR if args.fixes else None)
     text = report(result)
     print(text)
     config.OUTPUT_DIR.mkdir(exist_ok=True)

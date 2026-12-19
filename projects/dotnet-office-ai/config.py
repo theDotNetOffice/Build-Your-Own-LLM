@@ -2,7 +2,7 @@
 DotNet Office AI project settings (Project 2). Every name, number and path lives here,
 so Ep 11 to Ep 16 all use the same model, the same system prompt and the same test set.
 
-Ep 13 adds ADAPTER_DIR, RESULTS_DIR, FACT_CHECKS_FILE, PROBES_FILE, LORA and TRAIN
+Ep 13 adds ADAPTER_DIR, RESULTS_DIR, FIXES_DIR, FACT_CHECKS_FILE, PROBES_FILE, LORA and TRAIN
 (the LoRA settings, the training settings, and the extra hallucination checks).
 
 Ep 12 adds SOURCE_DIR, PROCESSED_DIR, TOPICS, VALID_FRACTION, SFT_MAX_TOKENS and IGNORE_INDEX
@@ -38,6 +38,7 @@ IGNORE_INDEX = -100        # label value PyTorch's cross-entropy skips: "no loss
 # Ep 13: fine-tuning with LoRA and QLoRA, and proving it worked
 ADAPTER_DIR = PROJECT_DIR / "adapters"            # trained adapters (not committed: they are model weights)
 RESULTS_DIR = PROJECT_DIR / "evaluation" / "results"   # real Colab results we keep in Git, to compare against
+FIXES_DIR = DATA_DIR / "fixes"           # pairs added after testing the first fine-tune (train only)
 FACT_CHECKS_FILE = DATA_DIR / "eval" / "fact_checks.jsonl"     # wrong claims found by reading answers
 PROBES_FILE = DATA_DIR / "eval" / "fake_api_probes.jsonl"      # questions about APIs that do not exist
 

@@ -158,9 +158,9 @@ def what_to_fix(result: dict, probes_after: list[dict], checks: list[dict]) -> l
                     f"can drop a point on purpose, a wrong answer cannot.")
     invented = [p for p in probes_after if p["verdict"] == "invented"]
     if invented:
-        tips.append(f"The fine-tuned model invented {len(invented)} of {len(probes_after)} fake APIs. Our dataset never "
-                    f"shows an answer that says 'that does not exist'. Add a few such pairs (with DIFFERENT fake names "
-                    f"from the probe, or the probe stops measuring anything).")
+        tips.append(f"The fine-tuned model invented {len(invented)} of {len(probes_after)} fake APIs. Check how many "
+                    f"training pairs show an answer that says 'that does not exist', and add a few if there are none "
+                    f"(with DIFFERENT fake names from the probe, or the probe stops measuring anything).")
     still = sorted({f for c in result["changes"] for f in c["flags_after"]})
     if still:
         by_id = {c["id"]: c for c in checks}
@@ -223,8 +223,14 @@ def write_report(path: Path, name: str, run: dict, result: dict, probes_before: 
         mark = lambda flags: "wrong claim" if c["id"] in flags else "ok"   # noqa: E731
         lines.append(f"| {c['id']} | {c['question_id']} | {c['correction']} | {mark(ch['flags_before'])} | "
                      f"{mark(ch['flags_after'])} |")
-    lines += ["", f"These {len(checks)} checks were written from the base model's own mistakes in Ep 11, so the base "
-              "model fails every one of them by design. The question is how many the fine-tuned model still makes.",
+    found = defaultdict(int)
+    for c in checks:
+        found[c.get("found_in", "base")] += 1
+    lines += ["", "Each check is a mistake we found by reading real answers: "
+              + ", ".join(f"{n} in the {'base model' if k == 'base' else k + ' fine-tune'}'s answers"
+                          for k, n in found.items())
+              + ". So a model fails the checks written from its own answers by design; what matters is whether "
+                "a NEW model still makes the old mistakes.",
               "A pattern match is a red flag, not a proof: read the answer before you count it.", "",
               "## 4. Fake-API probe: does the model admit what does not exist?", "",
               "| Probe | Question | Base | Fine-tuned |", "|---|---|---|---|"]
