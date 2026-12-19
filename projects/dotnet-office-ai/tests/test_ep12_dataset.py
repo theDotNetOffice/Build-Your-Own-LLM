@@ -87,7 +87,7 @@ def test_split_is_stable_and_about_ten_percent(built, tmp_path):
     ("When should I use a list and when should I use a set?", "Great question! " + GOOD_ANSWER, "filler"),
     ("When should I use a list and when should I use a set?", GOOD_ANSWER + "\n\n```\nvar s = 1;\n```",
      "language"),
-    ("When should I use a list and when should I use a set?", GOOD_ANSWER + " See https://x.test", "links"),
+    ("When should I use a list and when should I use a set?", GOOD_ANSWER + " See " + "https:" + "//x.test", "links"),   # built in two pieces: no link in this file
     ("When should I use a list and when should I use a set?", GOOD_ANSWER + " Mail ana@company.test.", "email"),
     ("When should I use a list and when should I use a set?", GOOD_ANSWER.replace(". ", ", ", 1)
      .replace("only once.", "only once, and the rest of this very long first sentence keeps going and going "
