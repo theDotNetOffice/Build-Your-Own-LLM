@@ -4,7 +4,7 @@ An open-weight model fine-tuned with LoRA and QLoRA on an original instruction d
 
 The ideas come first in Ep 10, where LoRA and QLoRA are written by hand and added to our own MiniGPT: see `projects/minigpt/lora_from_scratch.py`, `quantize.py` and `memory_calc.py`.
 
-Jump to: [Ep 11](#ep-11-hugging-face-ecosystem-pick-load-and-run-an-open-weight-model) · [Ep 12](#ep-12-build-an-original-instruction-dataset)
+Jump to: [Ep 11](#ep-11-hugging-face-ecosystem-pick-load-and-run-an-open-weight-model) · [Ep 12](#ep-12-build-an-original-instruction-dataset) · [Ep 13](#ep-13-fine-tune-with-lora-and-qlora-then-prove-it-worked)
 
 ## Ep 11: Hugging Face Ecosystem, Pick, Load and Run an Open-Weight Model
 
@@ -122,3 +122,59 @@ In VS Code or PyCharm, open this folder, select the `.venv` interpreter and run 
 ### Why "validation" and "held-out" are different
 
 The **validation split** (63 pairs) comes from our own dataset. Ep 13 measures the loss on it during training, to spot overfitting. The **50 held-out questions** were written in Ep 11, before any training, and are only used at the very end to compare the model before and after fine-tuning. Neither is ever trained on.
+
+## Ep 13: Fine-Tune with LoRA and QLoRA, Then Prove It Worked
+
+**Hardware tag: Colab / GPU16.** The fine-tune needs an NVIDIA GPU: a free Google Colab T4 (16 GB) is enough for QLoRA. The tests run on any CPU with a tiny model and no download.
+
+| What | Details |
+|---|---|
+| Method | QLoRA: the base model is frozen and loaded in 4 bits (NF4, double quantization); LoRA adapters train in 16/32 bits |
+| LoRA | rank 16, alpha 32, dropout 0.05, on every linear layer (q, k, v, o, gate, up, down): about 0.8% of the weights train |
+| Training | TRL `SFTTrainer`, 2 epochs, 16 examples per step (4 x 4 gradient accumulation), learning rate 2e-4 with cosine decay |
+| GPU memory | under 15 GB on a T4 (the real peak is printed in the report) |
+| Adapter | about 130 MB, not 8 GB: only the LoRA matrices are saved |
+| Run time on a T4 | roughly 50 to 70 minutes for the whole notebook (the real times are printed) |
+
+### How to run it
+
+On Google Colab: open `notebooks/ep13_finetune_and_compare.ipynb`, choose a T4 GPU runtime and run all cells. It downloads `ep13_outputs.zip` at the end.
+
+On your own machine with an NVIDIA GPU (16 GB or more), from this folder, with the course virtual environment active:
+
+```bash
+python data/build_dataset.py && python prepare_sft.py   # Ep 12: the training files
+python finetune.py                                      # QLoRA training, saves adapters/v1/
+python compare_eval.py                                  # before vs after on the 50 held-out questions
+pytest                                                  # tests: a tiny random model, no download
+```
+
+After fixing weak training data, train and test a second adapter with `python finetune.py --name v2` and `python compare_eval.py --name v2`.
+
+### What each file does
+
+| File | What it is |
+|---|---|
+| `finetune.py` | Loads the base model in 4 bits, adds LoRA with PEFT, measures the eval loss before training, trains with TRL, saves only the adapter, draws the loss curves and compares two answers with the adapter off and on |
+| `compare_eval.py` | Asks the 50 held-out questions with the same settings as the Ep 11 baseline, then compares scores by topic and per question, runs the fact checks and the fake-API probe, and writes the report and a side-by-side review form |
+| `data/eval/fact_checks.jsonl` | 14 wrong claims we found by reading the base model's Ep 11 answers, each with the correct fact: does the fine-tuned model still make them? |
+| `data/eval/fake_api_probes.jsonl` | 10 questions about methods, hooks and techniques that do not exist: a good answer says so, a hallucination explains how to use them |
+| `evaluation/results/` | The real Ep 11 baseline answers from Colab, so the comparison needs no second baseline run (your own `outputs/baseline_*.jsonl` is used first if you have one) |
+| `config.py` | Adds the Ep 13 settings: the LoRA config, the training settings and the new file paths |
+| `notebooks/ep13_finetune_and_compare.ipynb` | The whole episode on Google Colab |
+| `tests/test_ep13_finetune.py` | Tests with a tiny Qwen3 model: trainable parameter count, a short TRL run, adapter off = base model, merged = unmerged, the fact checks and the probe |
+
+### Outputs
+
+| File | Written by |
+|---|---|
+| `adapters/<name>/` | `finetune.py`: `adapter_model.safetensors` and `adapter_config.json` (not committed to Git) |
+| `outputs/finetune_<name>.txt`, `_log.json`, `_loss.png` | `finetune.py`: the report, every logged loss, and the loss curves |
+| `outputs/after_<name>.jsonl`, `probes_<name>.jsonl` | `compare_eval.py`: every fine-tuned answer with its score and flags, and the probe answers with the adapter off and on |
+| `outputs/eval_report_<name>.md`, `eval_<name>_summary.json` | `compare_eval.py`: before vs after, hallucination checks and what to fix next |
+| `outputs/eval_<name>_review.md` | `compare_eval.py`: both answers side by side, to mark correct, complete and clear |
+
+### Fix the training data, never the test
+
+When the report shows a weak spot, the fix goes into `data/source/` (correct a pair, or add pairs on that kind of question), then you rebuild, retrain and compare again. Never edit the 50 held-out questions or copy them into training data: then the test would measure memory, not skill. The fake API names in the probe must never appear in the training data either.
+

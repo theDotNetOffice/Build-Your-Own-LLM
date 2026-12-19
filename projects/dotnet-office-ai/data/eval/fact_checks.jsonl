@@ -1,0 +1,14 @@
+{"id": "fc01", "question_id": "q01", "wrong_pattern": "\\bpublic by default", "correction": "Members of a class or a struct are private by default, not public."}
+{"id": "fc02", "question_id": "q03", "wrong_pattern": "\\b(executed|evaluated) immediately", "correction": "Both IEnumerable<T> and IQueryable<T> queries are deferred: they run when you enumerate them (for example with foreach or ToList())."}
+{"id": "fc03", "question_id": "q04", "wrong_pattern": "reference types?\\s*\\([^)]*\\bint\\b", "correction": "int is a value type, not a reference type."}
+{"id": "fc04", "question_id": "q04", "wrong_pattern": "compiler (will )?(gives?|raises?|reports?|shows?|throws?) an error", "correction": "Assigning null to a non-nullable reference gives a compiler warning, not an error (unless warnings are treated as errors)."}
+{"id": "fc05", "question_id": "q08", "wrong_pattern": "\\ba record\\b(?! struct)[^.]{0,25}\\bis a value type", "correction": "A record (record class) is a reference type. Only a record struct is a value type."}
+{"id": "fc06", "question_id": "q18", "wrong_pattern": "\\bforbidden\\(\\)", "correction": "The ControllerBase helper for 403 is Forbid(); there is no Forbidden() method."}
+{"id": "fc07", "question_id": "q18", "wrong_pattern": "\\binternalservererror\\(\\)", "correction": "ControllerBase has no InternalServerError() helper; use StatusCode(500) or Problem()."}
+{"id": "fc08", "question_id": "q22", "wrong_pattern": "(prevent|stop|protect against|block)[^.]{0,40}cross-site scripting", "correction": "CORS does not prevent cross-site scripting (XSS). It controls which other origins may read responses."}
+{"id": "fc09", "question_id": "q25", "wrong_pattern": "providedin: 'root' in (the )?appmodule", "correction": "providedIn: 'root' is set in the service's own @Injectable decorator, not in AppModule."}
+{"id": "fc10", "question_id": "q26", "wrong_pattern": "@signal\\(", "correction": "Angular has no @Signal() decorator; signals are created with the signal() function."}
+{"id": "fc11", "question_id": "q27", "wrong_pattern": "rx\\.net|iobservable<", "correction": "The question is about Angular (RxJS Observables and JavaScript Promises), not C# Rx.NET."}
+{"id": "fc12", "question_id": "q36", "wrong_pattern": "cannot use having for[^.]{0,40}columns", "correction": "HAVING can use the GROUP BY columns too, not only aggregate functions."}
+{"id": "fc13", "question_id": "q42", "wrong_pattern": "brin\\W{0,3}klein", "correction": "There is no 'Brin-Klein theorem'. The CAP theorem is also called Brewer's theorem, after Eric Brewer."}
+{"id": "fc14", "question_id": "q43", "wrong_pattern": "\\buseratelimiting\\(|slidewindow", "correction": "ASP.NET Core rate limiting uses AddRateLimiter and UseRateLimiter; UseRateLimiting and SlideWindow do not exist."}

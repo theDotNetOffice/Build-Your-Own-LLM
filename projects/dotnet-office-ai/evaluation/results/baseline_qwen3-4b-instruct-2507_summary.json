@@ -1,0 +1,28 @@
+{
+  "run": {
+    "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+    "precision": "fp16",
+    "gpu_name": "Tesla T4",
+    "max_new_tokens": 384,
+    "total_seconds": 846.826439658
+  },
+  "summary": {
+    "questions": 50,
+    "keyword_score": 0.8,
+    "full_marks": 25,
+    "by_topic": {
+      "C#": 0.8333333333333333,
+      ".NET": 0.8095238095238094,
+      "ASP.NET Core": 0.7916666666666666,
+      "Angular": 0.7142857142857143,
+      "SQL": 0.9047619047619048,
+      "System Design": 0.7619047619047619,
+      "AI basics": 0.7777777777777778
+    },
+    "avg_words": 184.5,
+    "avg_new_tokens": 286.0,
+    "avg_tokens_per_second": 16.9386,
+    "avg_first_token_seconds": 0.09066,
+    "cut_at_limit": 10
+  }
+}

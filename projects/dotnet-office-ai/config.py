@@ -2,6 +2,9 @@
 DotNet Office AI project settings (Project 2). Every name, number and path lives here,
 so Ep 11 to Ep 16 all use the same model, the same system prompt and the same test set.
 
+Ep 13 adds ADAPTER_DIR, RESULTS_DIR, FACT_CHECKS_FILE, PROBES_FILE, LORA and TRAIN
+(the LoRA settings, the training settings, and the extra hallucination checks).
+
 Ep 12 adds SOURCE_DIR, PROCESSED_DIR, TOPICS, VALID_FRACTION, SFT_MAX_TOKENS and IGNORE_INDEX
 (the instruction dataset and how it is prepared for training).
 
@@ -31,6 +34,42 @@ TOPICS = ["C#", ".NET", "ASP.NET Core", "Angular", "SQL", "System Design", "AI b
 VALID_FRACTION = 0.10      # 10% of each topic goes to the eval split
 SFT_MAX_TOKENS = 1024      # longest example we keep: QLoRA on a 16 GB T4 is planned for 1,024 tokens or fewer
 IGNORE_INDEX = -100        # label value PyTorch's cross-entropy skips: "no loss on this token"
+
+# Ep 13: fine-tuning with LoRA and QLoRA, and proving it worked
+ADAPTER_DIR = PROJECT_DIR / "adapters"            # trained adapters (not committed: they are model weights)
+RESULTS_DIR = PROJECT_DIR / "evaluation" / "results"   # real Colab results we keep in Git, to compare against
+FACT_CHECKS_FILE = DATA_DIR / "eval" / "fact_checks.jsonl"     # wrong claims found by reading answers
+PROBES_FILE = DATA_DIR / "eval" / "fake_api_probes.jsonl"      # questions about APIs that do not exist
+
+
+@dataclass(frozen=True)
+class LoraSettings:
+    """The PEFT LoRA config. Each target layer W gets two small matrices: W + (alpha / r) * B @ A."""
+    r: int = 16                 # rank: the width of the small matrices A (r x in) and B (out x r)
+    alpha: int = 32             # scaling: the update is multiplied by alpha / r = 2
+    dropout: float = 0.05       # a little dropout on the LoRA input, against overfitting on 564 examples
+    # every linear layer in each transformer block: attention (q, k, v, o) and the feed-forward (gate, up, down)
+    target_modules: tuple[str, ...] = ("q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj")
+
+
+@dataclass(frozen=True)
+class TrainSettings:
+    """The TRL SFT training run. 564 examples / 16 per step = 36 steps per epoch."""
+    epochs: float = 2.0
+    learning_rate: float = 2e-4          # LoRA trains far fewer weights, so it uses a higher rate than full fine-tuning
+    batch_size: int = 4                  # examples per forward pass on the GPU
+    grad_accum: int = 4                  # add up 4 batches before each update: 16 examples per step
+    warmup_steps: int = 4                # start with a small learning rate for the first steps
+    scheduler: str = "cosine"            # then lower it smoothly to zero (as in MiniGPT, Ep 9)
+    weight_decay: float = 0.0
+    max_grad_norm: float = 1.0           # gradient clipping (Ep 9)
+    logging_steps: int = 2               # record the training loss every 2 steps
+    eval_steps: int = 8                  # measure the eval loss on the validation split every 8 steps
+    seed: int = 1234
+
+
+LORA = LoraSettings()
+TRAIN = TrainSettings()
 
 # The base model for Project 2. Licence Apache-2.0, not gated (checked on its model card, 18 Dec 2026).
 MODEL_ID = "Qwen/Qwen3-4B-Instruct-2507"
