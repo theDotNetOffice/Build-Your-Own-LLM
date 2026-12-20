@@ -1,0 +1,263 @@
+{
+  "run": {
+    "name": "v2",
+    "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+    "mode": "qlora",
+    "gpu_name": "Tesla T4",
+    "precision": "float16"
+  },
+  "lora": {
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "target_modules": [
+      "down_proj",
+      "gate_proj",
+      "k_proj",
+      "o_proj",
+      "q_proj",
+      "up_proj",
+      "v_proj"
+    ]
+  },
+  "train_settings": {
+    "epochs": 2.0,
+    "learning_rate": 0.0002,
+    "batch_size": 4,
+    "grad_accum": 4,
+    "warmup_steps": 4,
+    "scheduler": "cosine",
+    "weight_decay": 0.0,
+    "max_grad_norm": 1.0,
+    "logging_steps": 2,
+    "eval_steps": 8,
+    "seed": 1234
+  },
+  "trainable_parameters": 33030144,
+  "total_parameters": 4055498240,
+  "steps": 76,
+  "train_minutes": 14.027381781349998,
+  "eval_loss_before": 3.290827512741089,
+  "eval_loss_after": 1.5439703464508057,
+  "best_eval_loss": 1.5439703464508057,
+  "best_eval_step": 76,
+  "average_training_loss": 1.5901955711214166,
+  "adapter_bytes": 132194315,
+  "peak_gpu_gb": 4.636112896,
+  "train_curve": [
+    [
+      2,
+      3.050450086593628
+    ],
+    [
+      4,
+      2.6992979049682617
+    ],
+    [
+      6,
+      2.085028886795044
+    ],
+    [
+      8,
+      1.9061863422393799
+    ],
+    [
+      10,
+      1.7026078701019287
+    ],
+    [
+      12,
+      1.6187249422073364
+    ],
+    [
+      14,
+      1.7235342264175415
+    ],
+    [
+      16,
+      1.6256909370422363
+    ],
+    [
+      18,
+      1.6573803424835205
+    ],
+    [
+      20,
+      1.6931415796279907
+    ],
+    [
+      22,
+      1.7610052824020386
+    ],
+    [
+      24,
+      1.6494956016540527
+    ],
+    [
+      26,
+      1.5726464986801147
+    ],
+    [
+      28,
+      1.5874543190002441
+    ],
+    [
+      30,
+      1.6812963485717773
+    ],
+    [
+      32,
+      1.6365123987197876
+    ],
+    [
+      34,
+      1.541765809059143
+    ],
+    [
+      36,
+      1.733014464378357
+    ],
+    [
+      38,
+      1.5436952114105225
+    ],
+    [
+      40,
+      1.4055368900299072
+    ],
+    [
+      42,
+      1.5289041996002197
+    ],
+    [
+      44,
+      1.3444453477859497
+    ],
+    [
+      46,
+      1.4717082977294922
+    ],
+    [
+      48,
+      1.4350348711013794
+    ],
+    [
+      50,
+      1.3002479076385498
+    ],
+    [
+      52,
+      1.4060313701629639
+    ],
+    [
+      54,
+      1.506506323814392
+    ],
+    [
+      56,
+      1.3528614044189453
+    ],
+    [
+      58,
+      1.2579288482666016
+    ],
+    [
+      60,
+      1.3412883281707764
+    ],
+    [
+      62,
+      1.3104056119918823
+    ],
+    [
+      64,
+      1.2787848711013794
+    ],
+    [
+      66,
+      1.3140382766723633
+    ],
+    [
+      68,
+      1.2238283157348633
+    ],
+    [
+      70,
+      1.4002710580825806
+    ],
+    [
+      72,
+      1.3934298753738403
+    ],
+    [
+      74,
+      1.3104251623153687
+    ],
+    [
+      76,
+      1.3768256902694702
+    ]
+  ],
+  "eval_curve": [
+    [
+      0,
+      3.290827512741089
+    ],
+    [
+      8,
+      1.8630235195159912
+    ],
+    [
+      16,
+      1.6853195428848267
+    ],
+    [
+      24,
+      1.6161553859710693
+    ],
+    [
+      32,
+      1.5846067667007446
+    ],
+    [
+      40,
+      1.560823917388916
+    ],
+    [
+      48,
+      1.5521293878555298
+    ],
+    [
+      56,
+      1.5482181310653687
+    ],
+    [
+      64,
+      1.5457112789154053
+    ],
+    [
+      72,
+      1.5439774990081787
+    ],
+    [
+      76,
+      1.5439703464508057
+    ]
+  ],
+  "first_look": [
+    {
+      "question": "In one sentence, what is ASP.NET Core?",
+      "before": "ASP.NET Core is a high-performance, cross-platform framework for building modern, cloud-ready web applications with C#.\n\nKey points:\n- Built for speed and scalability\n- Runs on Windows, Linux, and macOS\n- Supports both web and API applications\n- Fully open-source and part of the .NET ecosystem\n\nExample use case:\n```csharp\n// Simple ASP.NET Core controller\n[ApiController]\n[Route(\"api/[controller]\")]\npublic class ValuesController : ControllerBase\n{\n    [HttpGet]\n    public IActionResult Get() => Ok(new { message = \"Hello from ASP.NET Core!\" });\n}\n```",
+      "after": "ASP.NET Core is a cross-platform, high-performance framework for building modern web apps and services in C# and F#.\n\n- It runs on Windows, Linux and macOS, and is the foundation of ASP.NET Core Web API and ASP.NET Core MVC.\n- It is modular, so you add only the parts you need, such as authentication, caching and web sockets.\n- It is the default choice for new .NET projects, and it is the only framework that supports .NET 8 and .NET 9.",
+      "before_words": 79,
+      "after_words": 81
+    },
+    {
+      "question": "Explain the difference between a process and a thread to a junior developer.",
+      "before": "**Direct Answer:**  \nA **process** is an independent program or application running on the system (like a browser or a calculator). A **thread** is a single unit of execution *within* a process \u2014 it's like a worker inside that program.\n\n---\n\n**Key Differences:**\n\n| Feature               | Process                          | Thread                          |\n|----------------------|----------------------------------|---------------------------------|\n| Resource Usage       | Uses its own memory and resources | Shares memory with other threads in the same process |\n| Performance          | Heavier, slower to create       | Lighter, faster to create and switch |\n| Isolation            | Fully isolated from other processes | Can crash or affect other threads in same process |\n| Example              | Chrome browser                  | A single tab or background task in Chrome |\n\n---\n\n**Simple Analogy:**  \nThink of a process as a **car**. Each car has its own engine, fuel, and space.  \nA thread is like a **driver inside that car**",
+      "after": "A process is an independent program, while a thread is a single unit of work inside that process.\n\n- One process can have many threads, and threads share the process's memory and files.\n- Threads are cheap to create and stop, so many small threads can do many small jobs.\n- Threads can block each other, so a slow database call can freeze the whole process.\n- A thread pool is a common way to reuse threads instead of creating many.\n\nIn .NET, `Task` is the modern way to represent work, and `Task.Run` starts it on a thread pool thread.",
+      "before_words": 148,
+      "after_words": 100
+    }
+  ]
+}

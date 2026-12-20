@@ -132,9 +132,10 @@ The **validation split** (63 pairs) comes from our own dataset. Ep 13 measures t
 | Method | QLoRA: the base model is frozen and loaded in 4 bits (NF4, double quantization); LoRA adapters train in 16/32 bits |
 | LoRA | rank 16, alpha 32, dropout 0.05, on every linear layer (q, k, v, o, gate, up, down): about 0.8% of the weights train |
 | Training | TRL `SFTTrainer`, 2 epochs, 16 examples per step (4 x 4 gradient accumulation), learning rate 2e-4 with cosine decay |
-| GPU memory | under 15 GB on a T4 (the real peak is printed in the report) |
-| Adapter | about 130 MB, not 8 GB: only the LoRA matrices are saved |
-| Run time on a T4 | roughly 50 to 70 minutes for the whole notebook (the real times are printed) |
+| GPU memory | 2.68 GB for the 4-bit weights, 4.64 GB at the peak of training (real T4 runs) |
+| Adapter | 132.2 MB, not 8.1 GB: only the LoRA matrices are saved |
+| Run time on a T4 | Run 1: 16.5 min to load and train, 11.6 min to compare; Run 2: 18.1 min and a compare, plus installs and the 8 GB download |
+| Results | `evaluation/eval_report.md`: v2 keeps the DotNet Office style (97 words, none cut off), scores 77.3% against the base model's 80.0%, makes 2 known wrong claims against 14, but invents 4 of 10 fake APIs against 1 |
 
 ### How to run it
 
@@ -172,6 +173,8 @@ python final_report.py                                          # base, v1 and v
 | `config.py` | Adds the Ep 13 settings: the LoRA config, the training settings and the new file paths |
 | `notebooks/ep13_finetune_and_compare.ipynb` | Run 1 on Google Colab: train v1 and compare |
 | `notebooks/ep13_run2_fix_retrain.ipynb` | Run 2 on Google Colab: retrain with the fix pairs, compare, final report, keep the adapter on Google Drive |
+| `docs/ep13-*.md` | Expected output (both real Colab runs and what reading the answers found), quiz and answer key |
+| `evaluation/eval_report.md` | The final report: base model, v1 and v2 side by side |
 | `tests/test_ep13_finetune.py` | Tests with a tiny Qwen3 model: trainable parameter count, a short TRL run, adapter off = base model, merged = unmerged, the fact checks and the probe |
 
 ### Outputs

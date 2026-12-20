@@ -265,3 +265,12 @@ def test_final_report_rescores_the_real_v1_run():
     assert base["scores"]["fact_flags"] == 14 and v1["scores"]["fact_flags"] == 7    # with all 20 checks
     assert (base["probes"]["invented"], v1["probes"]["invented"]) == (1, 9)        # read by hand: correct
     assert v1["train"]["adapter_bytes"] > 100e6
+
+
+def test_final_report_on_the_real_v1_and_v2_runs():
+    data = final_report.build(["v1", "v2"])
+    cols = data["columns"]
+    assert [round(100 * cols[n]["scores"]["keyword_score"], 1) for n in ("base", "v1", "v2")] == [80.0, 71.3, 77.3]
+    assert [cols[n]["scores"]["fact_flags"] for n in ("base", "v1", "v2")] == [14, 7, 2]
+    assert [cols[n]["probes"]["invented"] for n in ("base", "v1", "v2")] == [1, 9, 4]
+    assert cols["v2"]["train"]["eval_loss_after"] < cols["v1"]["train"]["eval_loss_after"]
