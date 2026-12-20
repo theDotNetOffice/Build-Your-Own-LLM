@@ -18,7 +18,7 @@ The Angular app in Ep 15 talks to this API.
 | `tests/test_ep14_api.py` | offline tests (fake engine + a tiny random Qwen3 model with a LoRA adapter) |
 
 ## Hardware
-- The real model: **Colab T4 (16 GB) or any NVIDIA GPU with 12 GB or more**. Qwen3-4B in 16 bits uses about 8 GB of GPU memory, plus about 1 GB while answering. Disk: about 8 GB for the model download, 130 MB for the adapter. Start-up: about 1 to 2 minutes after the download.
+- The real model: **Colab T4 (16 GB) or any NVIDIA GPU with 12 GB or more**. Qwen3-4B in 16 bits uses about 8 GB of GPU memory, plus about 1 GB while answering. Disk: about 8 GB for the model download, 130 MB for the adapter. Start-up on a Colab T4: 102 seconds the first time, about 54 of them downloading the model.
 - `LLM_ENGINE=fake`: any laptop, no GPU, no download. The API works the same, with fixed text instead of a model.
 
 ## Run it
