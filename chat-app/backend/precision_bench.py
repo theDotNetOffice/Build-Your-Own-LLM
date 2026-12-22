@@ -54,6 +54,11 @@ def measure(precision: str, max_new: int) -> dict:
     return result
 
 
+def cut(text: str, n: int = 400) -> str:
+    """The first n characters, on one line, so a cut code block cannot break the report."""
+    return " ".join(text[:n].split()) + (" ..." if len(text) > n else "")
+
+
 def same_start(a: str, b: str, words: int = 12) -> bool:
     return a.split()[:words] == b.split()[:words]
 
@@ -76,7 +81,7 @@ def main() -> None:
     for i, q in enumerate(QUESTIONS):
         lines += [f"## {q}", "",
                   f"- first 12 words the same: {same_start(a['answers'][i], b['answers'][i])}",
-                  f"- 16-bit: {a['answers'][i][:400]}", f"- 4-bit: {b['answers'][i][:400]}", ""]
+                  f"- 16-bit: {cut(a['answers'][i])}", f"- 4-bit: {cut(b['answers'][i])}", ""]
     lines.append("4-bit saves memory, so a smaller GPU can serve the model or more memory is left for the KV cache. "
                  "It is not automatically faster: the weights are unpacked to 16 bits for every multiply.")
     text = "\n".join(lines) + "\n"
