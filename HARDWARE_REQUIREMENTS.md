@@ -16,6 +16,7 @@ Every video shows its hardware tag at the start. Run `python lessons/ep01-what-w
 | TinyStories dataset and tokenized files (Ep 8, Ep 9) | 3 to 5 GB |
 | Qwen3-4B-Instruct base model (Ep 11 to Ep 14) | about 8 GB |
 | LoRA adapter (Ep 13) | tens of MB |
+| Angular chat app packages, `npm install` (Ep 15) | about 450 MB; needs Node.js 22.22.3 or newer |
 
 ## Training time (targets, confirmed in each video's README after a real run)
 

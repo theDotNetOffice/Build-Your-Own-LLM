@@ -1,0 +1,53 @@
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="logo">DO</span> DotNet Office AI</div>
+    <button type="button" class="new-chat" (click)="chat.newConversation()">+ New chat</button>
+    <app-conversation-list
+      [conversations]="store.conversations()"
+      [activeId]="store.active()?.id ?? null"
+      (select)="chat.select($event)"
+      (remove)="chat.remove($event)"
+    />
+    <p class="saved-note">Chats are saved in this browser only.</p>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <span class="title">{{ store.active()?.title ?? 'New chat' }}</span>
+      <span class="badge" [class.warn]="health()?.engine === 'fake'" [class.bad]="healthError()">{{
+        modelLabel()
+      }}</span>
+    </header>
+
+    @if (healthError(); as problem) {
+      <div class="banner error" role="alert">
+        {{ problem }}
+        <button type="button" (click)="checkHealth()">Check again</button>
+      </div>
+    }
+
+    <app-message-list
+      [messages]="store.active()?.messages ?? []"
+      [status]="chat.status()"
+      (pick)="chat.send($event)"
+    />
+
+    <div class="bottom">
+      @if (chat.notice(); as notice) {
+        <p class="banner notice">{{ notice }}</p>
+      }
+      @if (chat.error(); as error) {
+        <div class="banner error" role="alert">
+          {{ error }}
+          <button type="button" (click)="chat.retry()">Try again</button>
+        </div>
+      }
+      <app-composer [busy]="chat.busy()" (send)="chat.send($event)" (stop)="chat.stop()" />
+      <p class="disclaimer" role="note">
+        DotNet Office AI is a small fine-tuned model, not a big commercial assistant. It makes
+        mistakes, and it can invent methods and APIs that do not exist. Check every answer and every
+        line of code before you use it.
+      </p>
+    </div>
+  </main>
+</div>

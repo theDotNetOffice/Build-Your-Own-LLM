@@ -26,3 +26,54 @@ jobs:
         run: pip install -r requirements.txt
       - name: Run all tests on CPU
         run: pytest
+
+  angular-frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: chat-app/frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: chat-app/frontend/package-lock.json
+      - name: Install the pinned packages
+        run: npm ci
+      - name: Unit tests
+        run: npm test
+      - name: Production build
+        run: npm run build
+
+  chat-app-end-to-end:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: chat-app/frontend/package-lock.json
+      - name: Install the Python packages (CPU build of PyTorch)
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+      - name: Install the Angular packages
+        working-directory: chat-app/frontend
+        run: npm ci
+      - name: Start the API (fake engine) and the app, then run the end-to-end test
+        working-directory: chat-app/frontend
+        run: |
+          export LLM_API_KEY=$(cd ../backend && python -m app.security)
+          (cd ../backend && LLM_ENGINE=fake LLM_API_KEYS=$LLM_API_KEY python run_server.py > ../frontend/api.log 2>&1 &)
+          (npm start > serve.log 2>&1 &)
+          for i in $(seq 1 60); do curl -sf http://localhost:4200/api/health > /dev/null && break; sleep 2; done
+          npm run e2e

@@ -1,0 +1,63 @@
+<div class="scroller" #scroller (scroll)="onScroll()">
+  @for (m of messages(); track m.id) {
+    <article
+      class="message"
+      [class.user]="m.role === 'user'"
+      [class.assistant]="m.role === 'assistant'"
+    >
+      <div class="who">{{ m.role === 'user' ? 'You' : 'DotNet Office AI' }}</div>
+      <div class="bubble" [class.streaming]="m.status === 'streaming' && m.content">
+        @if (m.role === 'assistant' && m.status === 'streaming' && !m.content) {
+          <span class="typing" aria-label="The model is thinking"><i></i><i></i><i></i></span>
+        }
+        @for (block of m.content | messageBlocks; track $index) {
+          @if (block.kind === 'code') {
+            <div class="code">
+              <div class="code-head">
+                <span>{{ block.language || 'code' }}</span>
+                <button type="button" (click)="copy(block.content, m.id + $index)">
+                  {{ copiedId() === m.id + $index ? 'Copied' : 'Copy' }}
+                </button>
+              </div>
+              <pre><code>{{ block.content }}</code></pre>
+            </div>
+          } @else {
+            <p class="text">{{ block.content }}</p>
+          }
+        }
+      </div>
+      @switch (m.status) {
+        @case ('stopped') {
+          <div class="meta">Stopped. This answer is not sent back to the model.</div>
+        }
+        @case ('error') {
+          <div class="meta error">No answer. See the message below.</div>
+        }
+        @case ('done') {
+          @if (m.stats; as s) {
+            <div class="meta">
+              {{ s.new_tokens }} tokens · {{ s.tokens_per_second }} tokens/s · first text after
+              {{ s.first_token_seconds }} s
+              @if (s.finish_reason === 'length') {
+                · cut at the length limit
+              }
+            </div>
+          }
+        }
+      }
+    </article>
+  } @empty {
+    <div class="welcome">
+      <h1>What would you like to know?</h1>
+      <p>
+        DotNet Office AI answers questions about C#, .NET, ASP.NET Core, Angular, SQL, system design
+        and AI.
+      </p>
+      <div class="examples">
+        @for (q of examples; track q) {
+          <button type="button" (click)="pick.emit(q)">{{ q }}</button>
+        }
+      </div>
+    </div>
+  }
+</div>
