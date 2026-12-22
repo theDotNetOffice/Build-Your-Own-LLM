@@ -165,3 +165,21 @@ With rank 8 instead of 16, the same three random starts gave 19, 10 and 17 right
 ### Honest limits
 
 The chat dataset is 400 made-up examples of one simple kind (a fact, then a question about it), and the model is 136,576 parameters, so even the best run gets about 4 in 10 answers wrong, and it often swaps a name for one it saw in training. Fine-tuning on chat also made it worse at stories (story loss rose from 0.30 to between 5.5 and 9.7): this is called forgetting. On a model this small, LoRA with rank 16 trains 55,296 numbers, 40% of the model's size, so the adapter file is only 2.3 times smaller than the whole model; on a 4B model the same idea trains under 1%. The Qwen3-4B memory figures leave out activations, which depend on batch size and sequence length; Ep 13 measures the real peak on a GPU. RLHF and DPO are explained in the video but not coded here. None of this makes MiniGPT an assistant you could use.
+
+
+## Ep 16: the KV cache, added to MiniGPT and measured
+
+**Hardware tag: CPU** (the same script also runs on a GPU: `--device cuda`).
+
+| Script | What it shows | Time on a 4-core laptop CPU |
+|---|---|---|
+| `kv_cache.py` | `KVCache` and `forward_with_cache`: every head keeps the keys and values it already computed, so each new token is one small pass instead of the whole text again. The same story with and without the cache, timed, with identical tokens; the work per step; the cache's memory for MiniGPT and for Qwen3-4B | about 40 seconds (MiniGPT-S size), a few seconds with `--preset sample` |
+
+```bash
+python kv_cache.py                   # your trained model from Ep 9 if checkpoints/tinystories/best.pt exists,
+                                     # otherwise the same size with random weights (the timing is the same)
+python kv_cache.py --preset sample   # the tiny model
+pytest tests/test_ep16_kv_cache.py
+```
+The report is saved in `outputs/kv_cache_<preset>_<cpu|gpu>.txt` and `.json`. `model.py` is not changed: the cache reuses the same weights, so greedy text is identical with and without it. Real output: `chat-app/backend/docs/ep16-expected-output.md`.
+

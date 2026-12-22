@@ -1,0 +1,6 @@
+# Ep 16: the packages the API container needs. No PyTorch: in Docker the model runs in the vLLM container.
+# Same pinned versions as the course's requirements.txt.
+fastapi==0.168.3
+uvicorn==0.58.0
+httpx==0.29.0
+pydantic==2.14.4

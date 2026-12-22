@@ -6,7 +6,10 @@ The Angular app in Ep 15 talks to this API.
 | File | What it does |
 |---|---|
 | `app/main.py` | the FastAPI app: `/health`, `/chat` (streamed with Server-Sent Events, or one JSON reply), start-up |
-| `app/engine.py` | loads the base model and the adapter ONCE, merges them, streams new text; a fake engine for laptops |
+| `app/engine.py` | the engines: `vllm` (Ep 16, a vLLM server), `fake` (fixed text for laptops), and `hf` from `app/hf_engine.py` |
+| `app/hf_engine.py` | loads the base model and the adapter ONCE, merges them, streams new text (the only file that needs PyTorch) |
+| `app/limits.py` | Ep 16: requests per minute, answers at once and tokens per day, per API key (429 + Retry-After) |
+| `app/guard.py` | Ep 16: prompt-injection basics: breaks fake chat-template markers, flags or blocks obvious attacks |
 | `app/history.py` | trims old messages so the chat fits the context window |
 | `app/security.py` | API keys: `Authorization: Bearer <key>`; `python -m app.security` makes a new key |
 | `app/schemas.py` | the request and reply shapes (Pydantic checks every request) |
@@ -15,6 +18,9 @@ The Angular app in Ep 15 talks to this API.
 | `client.py` | a Python client that prints the answer as it streams in |
 | `api_report.py` | tests a running server from the outside and writes `outputs/ep14_api_report.md` |
 | `notebooks/ep14_api_streaming.ipynb` | the whole thing on a free Colab T4 GPU |
+| `precision_bench.py` | Ep 16: the same questions in 16-bit and 4-bit: GPU memory, speed, answers (needs a GPU) |
+| `security_check.py` | Ep 16: attacks a running server from outside: keys, rate limits, injection attempts |
+| `notebooks/ep16_go_live.ipynb` | Ep 16 on a free Colab T4: KV cache, 4-bit, vLLM, load tests, security check, a public address |
 | `tests/test_ep14_api.py` | offline tests (fake engine + a tiny random Qwen3 model with a LoRA adapter) |
 
 ## Hardware
@@ -56,7 +62,17 @@ piece of text, then `done` (tokens, time to first token, tokens per second, why 
 - The system prompt is the server's: a client message with role `system` is refused (422).
 - Old messages are left out, oldest first, when a chat does not fit; the newest user message always stays. A message that alone is too long gets 413.
 - When the client hangs up, generation stops, so the GPU is free for the next user.
-- One GPU answers one chat at a time; other requests wait their turn. Ep 16 serves many users at once.
+- With `LLM_ENGINE=hf`, one GPU answers one chat at a time; other requests wait their turn. With `LLM_ENGINE=vllm` (Ep 16), vLLM answers many chats at once.
+- Ep 16: every key has limits (`LLM_RATE_PER_MINUTE`, `LLM_MAX_STREAMS_PER_KEY`, `LLM_DAILY_TOKENS`); over a limit the API answers 429 with `Retry-After`. `GET /usage` shows a key its own use.
+- Ep 16: chat-template markers such as `<|im_start|>` in a message are broken, so nobody can fake a system message; obvious injection attempts are logged (`LLM_INJECTION_POLICY=flag`) or refused (`block`).
 - API keys come from the environment, never from the code. Never commit a key.
 
-Expected output: `docs/ep14-expected-output.md`.
+## Ep 16: serve it with vLLM
+```
+LLM_VLLM_API_KEY=<a long random key> ../serve_vllm.sh                      # terminal 1: vLLM on port 8001 (GPU)
+LLM_ENGINE=vllm LLM_VLLM_API_KEY=<the same key> LLM_API_KEYS=<your key> python run_server.py   # terminal 2
+```
+Then `python ../load_test.py --label vllm` and `python ../cost_calc.py ../outputs/ep16_load_test_vllm.json --gpu-price <your price>`.
+Docker: see `../docker/README.md`.
+
+Expected output: `docs/ep14-expected-output.md` and `docs/ep16-expected-output.md`.

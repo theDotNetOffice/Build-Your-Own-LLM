@@ -77,3 +77,29 @@ jobs:
           (npm start > serve.log 2>&1 &)
           for i in $(seq 1 60); do curl -sf http://localhost:4200/api/health > /dev/null && break; sleep 2; done
           npm run e2e
+
+  docker-fake-stack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: chat-app/docker
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make a .env with fresh keys (fake engine, no GPU)
+        run: |
+          K1="dno_$(openssl rand -hex 24)"; K2="dno_$(openssl rand -hex 24)"
+          sed -e "s/^LLM_API_KEYS=.*/LLM_API_KEYS=$K1,$K2/" -e "s/^WEB_API_KEY=.*/WEB_API_KEY=$K1/" example.env > .env
+      - name: Build and start web + api
+        run: docker compose up --build -d --wait
+      - name: The app, the health check and a streamed answer through nginx
+        run: |
+          curl -sf http://localhost:8080/ | grep -q "<title>DotNet Office AI</title>"
+          curl -sf http://localhost:8080/api/health | grep -q '"engine":"fake"'
+          curl -sfN http://localhost:8080/api/chat -H "Content-Type: application/json" \
+            -d '{"messages":[{"role":"user","content":"hi"}],"max_new_tokens":5}' | grep -q "event: done"
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/api/usage)" = "404"
+      - name: Stop
+        if: always()
+        run: docker compose down
+

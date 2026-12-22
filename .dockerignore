@@ -1,0 +1,15 @@
+# Ep 16: files Docker never copies into an image (smaller, faster builds, and no secrets inside)
+.git
+**/node_modules
+**/dist
+**/.angular
+**/outputs
+**/__pycache__
+**/.pytest_cache
+**/.venv
+**/venv
+**/.env
+**/checkpoints
+**/data/raw
+**/data/processed
+projects/dotnet-office-ai/adapters

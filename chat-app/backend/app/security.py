@@ -41,8 +41,14 @@ def key_is_valid(given: str, allowed: list[str]) -> bool:
     return found
 
 
+def key_id(key: str) -> str:
+    """A short name for a key in logs and limits: the start of its SHA-256. The key itself is never logged."""
+    return hashlib.sha256(key.encode("utf-8")).hexdigest()[:10]
+
+
 def require_api_key(request: Request,
-                    credentials: HTTPAuthorizationCredentials | None = Depends(bearer)) -> None:
+                    credentials: HTTPAuthorizationCredentials | None = Depends(bearer)) -> str:
+    """Checks the key and returns its key_id, so the limits (Ep 16) can count per key."""
     allowed = request.app.state.settings.api_keys
     if not allowed:
         raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE,
@@ -50,6 +56,7 @@ def require_api_key(request: Request,
     if credentials is None or not key_is_valid(credentials.credentials, allowed):
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Missing or wrong API key.",
                             headers={"WWW-Authenticate": "Bearer"})
+    return key_id(credentials.credentials)
 
 
 if __name__ == "__main__":

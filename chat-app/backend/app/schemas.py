@@ -41,3 +41,4 @@ class ChatReply(BaseModel):
     dropped_messages: int        # old messages left out so the chat fits the context window
     seconds: float
     finish_reason: str           # "stop" = the model ended its answer, "length" = cut at max_new_tokens
+    flagged: list[str] = []      # Ep 16: prompt-injection patterns found in the request (policy "flag")

@@ -45,7 +45,7 @@ Hardware tags: **CPU** = any laptop. **Colab** = free Google Colab T4 GPU (Kaggl
 |---|---|---|---|
 | 14 | Your Own LLM API with FastAPI: Real-Time Streaming | `chat-app/backend/` | Colab / GPU16 |
 | 15 | Build the Chat App in Angular | `chat-app/frontend/` | CPU |
-| 16 | Go Live: Fast Inference, Docker, Security and Real Users | `chat-app/docker/` | GPU16 (paid, optional) |
+| 16 | Go Live: Fast Inference, Docker, Security and Real Users | `projects/minigpt/kv_cache.py`, `chat-app/` (`docker/`, `serve_vllm.sh`, `load_test.py`, `cost_calc.py`) | CPU + Colab (a paid GPU is optional) |
 
 ## Part F: Interview preparation
 

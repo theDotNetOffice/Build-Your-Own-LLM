@@ -5,22 +5,25 @@ Loading Qwen3-4B takes about a minute and several GB of GPU memory. If we loaded
 every chat would wait a minute and the GPU would run out of memory after two users. So the server
 loads it at start-up (see lifespan in main.py) and keeps it in memory.
 
-Two engines with the same methods:
-  HFEngine    the real model: the base model from the Hub + our LoRA adapter from Ep 13
+Three engines with the same methods:
+  HFEngine    the real model in this process: the base model from the Hub + our LoRA adapter from Ep 13.
+              One answer at a time, so other users wait in a queue.
+  VLLMEngine  (Ep 16) the same model served by vLLM in its own process. vLLM answers many chats at
+              once (continuous batching) and manages the KV cache in pages, so this engine is concurrent.
   FakeEngine  answers with fixed text, word by word: for a laptop without a GPU and for the tests
+
+HFEngine lives in hf_engine.py (Ep 16 moved it there): it is the only engine that needs PyTorch and
+Transformers, so the API's Docker image for vLLM and fake mode stays small (no PyTorch inside).
+`from app.engine import HFEngine` still works: it loads hf_engine.py only when HFEngine is used.
 """
 
 from __future__ import annotations
 
+import json
 import threading
 import time
 from dataclasses import dataclass, field
-from pathlib import Path
 from typing import Iterator
-
-import torch
-from transformers import (AutoModelForCausalLM, AutoTokenizer, StoppingCriteria, StoppingCriteriaList,
-                          TextIteratorStreamer)
 
 from .settings import Settings
 
@@ -55,6 +58,7 @@ class StreamStats:
 class Engine:
     name = "base"
     info: dict = {}
+    concurrent = False        # True = the engine can answer several chats at the same time (vLLM)
 
     def count_tokens(self, messages: list[dict]) -> int:
         raise NotImplementedError
@@ -71,9 +75,10 @@ class Engine:
 class FakeEngine(Engine):
     name = "fake"
 
-    def __init__(self, delay: float = 0.0):
+    def __init__(self, delay: float = 0.0, concurrent: bool = False):
         self.delay = delay
-        self.info = {"engine": "fake", "model": "none (fixed text)", "adapter": None}
+        self.concurrent = concurrent      # True: pretend to be vLLM (answers overlap), for local load tests
+        self.info = {"engine": "fake", "model": "none (fixed text)", "adapter": None, "concurrent": concurrent}
 
     def count_tokens(self, messages: list[dict]) -> int:
         # a rough stand-in for a tokenizer: one token per word, plus 4 for each message's role markers
@@ -100,148 +105,109 @@ class FakeEngine(Engine):
 
 
 # ---------------------------------------------------------------------------------------------
-# The real engine: base model + LoRA adapter, loaded once
+# Ep 16: the model served by vLLM, in its own process (serve_vllm.sh, or the vllm container)
 # ---------------------------------------------------------------------------------------------
-class HFEngine(Engine):
-    name = "hf"
+class VLLMEngine(Engine):
+    """Talks to vLLM's OpenAI-style HTTP server. Our API keeps its own jobs: OUR API keys, OUR limits,
+    OUR system prompt and history trimming. vLLM does one job: generate tokens fast, for many chats at once.
+    vLLM's own key (LLM_VLLM_API_KEY) never leaves the server: users only ever get keys for our API."""
 
-    def __init__(self, settings: Settings):
+    name = "vllm"
+    concurrent = True
+
+    def __init__(self, settings: Settings, client=None):
+        import httpx
+        headers = {"Authorization": f"Bearer {settings.vllm_api_key}"} if settings.vllm_api_key else {}
+        self.client = client or httpx.Client(base_url=settings.vllm_url, headers=headers,
+                                             timeout=httpx.Timeout(10.0, read=300.0))
+        self.model = settings.vllm_model
         start = time.perf_counter()
-        precision = pick_precision(settings.precision)
-        device = "cuda" if torch.cuda.is_available() else "cpu"
-        self.tokenizer = AutoTokenizer.from_pretrained(settings.base_model)
+        models = self._wait_until_ready(settings.vllm_wait_seconds)
+        served = {m["id"]: m for m in models}
+        if self.model not in served:
+            raise SystemExit(f"vLLM serves {sorted(served)}, not '{self.model}'. Check --lora-modules in "
+                             "serve_vllm.sh and LLM_VLLM_MODEL.")
+        self.info = {"engine": "vllm", "model": served[self.model].get("parent") or self.model,
+                     "adapter": self.model, "server": settings.vllm_url, "concurrent": True,
+                     "context_length": served[self.model].get("max_model_len"),
+                     "wait_seconds": round(time.perf_counter() - start, 1)}
 
-        # 1. the base model, in the number format this GPU handles best
-        if precision == "4bit":
-            from transformers import BitsAndBytesConfig
-            major, _ = torch.cuda.get_device_capability()
-            quant = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
-                                       bnb_4bit_compute_dtype=torch.bfloat16 if major >= 8 else torch.float32)
-            model = AutoModelForCausalLM.from_pretrained(settings.base_model, quantization_config=quant,
-                                                         device_map="auto")
-        else:
-            dtype = {"fp32": torch.float32, "fp16": torch.float16, "bf16": torch.bfloat16}[precision]
-            model = AutoModelForCausalLM.from_pretrained(settings.base_model, dtype=dtype).to(device)
-
-        # 2. our LoRA adapter from Ep 13 on top. In 16 bits we merge it into the weights once
-        #    (W + B @ A becomes one matrix), so every answer is as fast as the base model.
-        adapter = settings.adapter_path()
-        merged = False
-        if adapter is not None:
-            from peft import PeftModel
-            model = PeftModel.from_pretrained(model, str(adapter))
-            if precision != "4bit":
-                model = model.merge_and_unload()
-                merged = True
-        model.eval()
-        self.model = model
-        self.lock = threading.Lock()     # one GPU, one answer at a time
-
-        if not self._outputs_are_finite():
-            raise SystemExit("The first forward pass gave inf or NaN in this number format. "
-                             "Restart with LLM_PRECISION=4bit.")
-        self.info = {
-            "engine": "hf",
-            "model": settings.base_model,
-            "adapter": str(adapter) if adapter else None,
-            "adapter_merged": merged,
-            "precision": precision,
-            "device": device,
-            "gpu": torch.cuda.get_device_name(0) if device == "cuda" else "",
-            "load_seconds": round(time.perf_counter() - start, 1),
-            "gpu_memory_gb": round(torch.cuda.memory_allocated() / 1e9, 2) if device == "cuda" else 0.0,
-            "context_length": getattr(self.model.config, "max_position_embeddings", None),
-        }
-
-    def _outputs_are_finite(self) -> bool:
-        with torch.no_grad():
-            ids = self.tokenizer("Hello, world.", return_tensors="pt").to(self.model.device)
-            return bool(torch.isfinite(self.model(**ids).logits).all())
-
-    def render(self, messages: list[dict]) -> str:
-        """The chat template: the exact text format the model was trained on (Ep 11 and Ep 12)."""
-        return self.tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+    def _wait_until_ready(self, seconds: int) -> list[dict]:
+        """vLLM needs a few minutes to load the model. Ask /v1/models every 5 s until it answers."""
+        deadline = time.monotonic() + seconds
+        while True:
+            try:
+                r = self.client.get("/v1/models")
+                if r.status_code == 200:
+                    return r.json()["data"]
+                if r.status_code == 401:
+                    raise SystemExit("vLLM refused our key: LLM_VLLM_API_KEY must match its --api-key.")
+            except SystemExit:
+                raise
+            except Exception:
+                pass
+            if time.monotonic() > deadline:
+                raise SystemExit(f"vLLM did not answer within {seconds} s at {self.client.base_url}.")
+            time.sleep(5)
 
     def count_tokens(self, messages: list[dict]) -> int:
-        return len(self.tokenizer(self.render(messages), add_special_tokens=False)["input_ids"])
+        """vLLM applies the chat template and counts, so we count exactly what it will read."""
+        r = self.client.post("/tokenize", json={"model": self.model, "messages": messages,
+                                                "add_generation_prompt": True})
+        r.raise_for_status()
+        return int(r.json()["count"])
 
     def stream(self, messages, params, stop, stats):
-        inputs = self.tokenizer(self.render(messages), return_tensors="pt",
-                                add_special_tokens=False).to(self.model.device)
-        streamer = CountingStreamer(self.tokenizer, stats)
-
-        class StopWhenAsked(StoppingCriteria):
-            """Checked after every new token: ends generation when the client has gone away."""
-            def __call__(self, input_ids, scores, **kwargs):
-                return torch.full((input_ids.shape[0],), stop.is_set(), dtype=torch.bool, device=input_ids.device)
-
-        eos = self.model.generation_config.eos_token_id or self.tokenizer.eos_token_id
-        kwargs = dict(**inputs, streamer=streamer, max_new_tokens=params.max_new_tokens,
-                      stopping_criteria=StoppingCriteriaList([StopWhenAsked()]),
-                      eos_token_id=eos, pad_token_id=self.tokenizer.pad_token_id or eos)
+        body = {"model": self.model, "messages": messages, "max_tokens": params.max_new_tokens,
+                "stream": True, "stream_options": {"include_usage": True}}
         if params.temperature > 0:
-            kwargs.update(do_sample=True, temperature=params.temperature, top_p=params.top_p, top_k=params.top_k)
+            body.update(temperature=params.temperature, top_p=params.top_p, top_k=params.top_k)
         else:
-            kwargs.update(do_sample=False)
-
-        error: list[BaseException] = []
-
-        def run() -> None:
-            # generate() blocks until the whole answer is done, so it runs in its own thread
-            # and hands every new piece to the streamer, which we read below as it arrives
-            try:
-                with self.lock, torch.no_grad():
-                    stats.started = time.perf_counter()
-                    self.model.generate(**kwargs)
-            except BaseException as exc:   # pass the error to the request instead of hanging it
-                error.append(exc)
-                streamer.end()
-
-        thread = threading.Thread(target=run, daemon=True)
-        thread.start()
-        for text in streamer:
-            if text:
-                yield text
-        thread.join()
+            body.update(temperature=0.0)
+        stats.started = time.perf_counter()
+        with self.client.stream("POST", "/v1/chat/completions", json=body) as r:
+            if r.status_code != 200:
+                raise RuntimeError(f"vLLM answered {r.status_code}: {r.read().decode()[:300]}")
+            # vLLM streams Server-Sent Events too: lines "data: {json}", and "data: [DONE]" at the end
+            for line in r.iter_lines():
+                if stop.is_set():
+                    stats.finish_reason = "cancelled"
+                    break                  # leaving the 'with' closes the connection, and vLLM stops this answer
+                if not line.startswith("data: "):
+                    continue
+                data = line[6:].strip()
+                if data == "[DONE]":
+                    break
+                chunk = json.loads(data)
+                if chunk.get("usage"):
+                    stats.new_tokens = int(chunk["usage"]["completion_tokens"])   # the exact count, at the end
+                for choice in chunk.get("choices", []):
+                    text = (choice.get("delta") or {}).get("content")
+                    if text:
+                        if stats.first_token_at is None:
+                            stats.first_token_at = time.perf_counter()
+                        stats.new_tokens += 1      # one token per chunk; replaced by the usage count above
+                        yield text
+                    if choice.get("finish_reason") in ("stop", "length"):
+                        stats.finish_reason = choice["finish_reason"]
         stats.ended = time.perf_counter()
-        if error:
-            raise RuntimeError(f"generation failed: {error[0]}") from error[0]
-        if stop.is_set():
-            stats.finish_reason = "cancelled"
-        elif stats.new_tokens >= params.max_new_tokens:
-            stats.finish_reason = "length"
-
-
-def pick_precision(requested: str) -> str:
-    """fp32 on a CPU. On a GPU: bf16 where supported (compute capability 8+), else fp16 (a T4 is 7.5)."""
-    if requested != "auto":
-        return requested
-    if not torch.cuda.is_available():
-        return "fp32"
-    major, _ = torch.cuda.get_device_capability()
-    return "bf16" if major >= 8 else "fp16"
-
-
-class CountingStreamer(TextIteratorStreamer):
-    """TextIteratorStreamer turns new token ids into text and puts it in a queue we can loop over.
-    It waits for a whole word before sending text, so a word or a multi-byte character is never cut.
-    We also count the tokens and note when the first one arrived."""
-
-    def __init__(self, tokenizer, stats: StreamStats):
-        super().__init__(tokenizer, skip_prompt=True, skip_special_tokens=True)
-        self.stats = stats
-
-    def put(self, value) -> None:
-        if not self.next_tokens_are_prompt:          # the first call is the prompt: not counted
-            if self.stats.first_token_at is None:
-                self.stats.first_token_at = time.perf_counter()
-            self.stats.new_tokens += int(value.numel())
-        super().put(value)
 
 
 def create_engine(settings: Settings) -> Engine:
+    import os
     if settings.engine == "fake":
-        return FakeEngine(delay=settings.fake_delay)
+        return FakeEngine(delay=settings.fake_delay, concurrent=os.environ.get("LLM_FAKE_CONCURRENT") == "1")
     if settings.engine == "hf":
+        from .hf_engine import HFEngine
         return HFEngine(settings)
-    raise SystemExit(f"Unknown LLM_ENGINE '{settings.engine}': use 'hf' or 'fake'.")
+    if settings.engine == "vllm":
+        return VLLMEngine(settings)
+    raise SystemExit(f"Unknown LLM_ENGINE '{settings.engine}': use 'hf', 'vllm' or 'fake'.")
+
+
+def __getattr__(name: str):
+    """Load the PyTorch engine only when someone asks for it (see the note at the top)."""
+    if name in ("HFEngine", "CountingStreamer", "pick_precision"):
+        from . import hf_engine
+        return getattr(hf_engine, name)
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

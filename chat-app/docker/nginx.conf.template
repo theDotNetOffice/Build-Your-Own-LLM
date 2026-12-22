@@ -1,0 +1,46 @@
+# Ep 16: nginx in front of everything. The ONLY container with a port open to the outside.
+#   /            the Angular app (static files)
+#   /api/...     forwarded to our FastAPI container, with the API key added HERE, on the server.
+#                The browser never sees the key, exactly like the Angular dev proxy in Ep 15.
+# First line of defence for real users: limits per visitor's IP address (the API then limits per key).
+
+limit_req_zone  $binary_remote_addr zone=chat_per_ip:10m rate=10r/m;   # 10 chats a minute per IP
+limit_conn_zone $binary_remote_addr zone=streams_per_ip:10m;
+
+server {
+    listen 80;
+    server_name _;
+    server_tokens off;                                  # do not tell visitors the nginx version
+    client_max_body_size 256k;                          # a chat request is small; refuse huge uploads early
+
+    add_header X-Content-Type-Options nosniff always;
+    add_header Referrer-Policy no-referrer always;
+
+    root /usr/share/nginx/html;
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    location = /api/chat {
+        limit_req  zone=chat_per_ip burst=5 nodelay;    # a short burst is fine, a script in a loop is not
+        limit_conn streams_per_ip 2;                    # at most 2 answers at once per IP
+        limit_req_status 429;
+        limit_conn_status 429;
+
+        proxy_pass ${API_UPSTREAM}/chat;
+        proxy_set_header Authorization "Bearer ${WEB_API_KEY}";
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_http_version 1.1;
+        proxy_buffering off;                            # pass every streamed token on at once (SSE)
+        proxy_read_timeout 300s;                        # a long answer may stream for minutes
+    }
+
+    location = /api/health {
+        proxy_pass ${API_UPSTREAM}/health;
+    }
+
+    location /api/ {
+        return 404;                                     # /usage and /docs stay private to the server
+    }
+}

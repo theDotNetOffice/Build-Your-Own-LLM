@@ -1,6 +1,6 @@
 """
 Every setting of the API in one place. Values come from environment variables, so the same code runs
-on a laptop, in Colab and later in Docker (Ep 16) without changes. Secrets (the API keys) are never
+on a laptop, in Colab and in Docker (Ep 16) without changes. Secrets (the API keys) are never
 written in the code: they are read from LLM_API_KEYS when the server starts.
 
 The model name, the system prompt and the sampling values are NOT repeated here: they are read from the
@@ -44,7 +44,8 @@ def _list(name: str, default: str = "") -> list[str]:
 
 @dataclass
 class Settings:
-    engine: str = "hf"                           # "hf" = the real model, "fake" = a stand-in for laptops and tests
+    engine: str = "hf"                           # "hf" = the real model in this process, "vllm" = a vLLM server
+                                                 # (Ep 16), "fake" = a stand-in for laptops and tests
     base_model: str = project.MODEL_ID           # Qwen/Qwen3-4B-Instruct-2507, or a local folder
     adapter: str = "auto"                        # "auto" = newest adapter from Ep 13, a folder path, or "none"
     precision: str = "auto"                      # auto = bf16 or fp16 on a GPU, fp32 on a CPU; or 4bit
@@ -54,6 +55,15 @@ class Settings:
     cors_origins: list[str] = field(default_factory=lambda: ["http://localhost:4200"])   # the Angular app (Ep 15)
     system_prompt: str = project.SYSTEM_PROMPT   # set by the server, never by the client
     fake_delay: float = 0.03                     # seconds between words of the fake engine
+    # Ep 16: the vLLM server (serve_vllm.sh) and the limits every API key gets
+    vllm_url: str = "http://127.0.0.1:8001"     # where vLLM's OpenAI-style server runs
+    vllm_model: str = "dotnet-office"            # the name vLLM serves our LoRA adapter under
+    vllm_api_key: str = ""                       # the key between our API and vLLM (never given to users)
+    vllm_wait_seconds: int = 900                 # how long to wait for vLLM to finish loading at start-up
+    rate_per_minute: int = 30                    # requests per key per minute (0 = no limit)
+    max_streams_per_key: int = 2                 # answers running at the same time per key (0 = no limit)
+    daily_tokens: int = 200_000                  # prompt + answer tokens per key per day (0 = no limit)
+    injection_policy: str = "flag"               # "flag" = answer but log it, "block" = refuse with 400
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -66,6 +76,15 @@ class Settings:
             max_context_tokens=_int("LLM_MAX_CONTEXT_TOKENS", 2048),
             max_new_tokens=_int("LLM_MAX_NEW_TOKENS", project.CHAT.max_new_tokens),
             cors_origins=_list("LLM_CORS_ORIGINS", "http://localhost:4200"),
+            fake_delay=float(os.environ.get("LLM_FAKE_DELAY", "0.03") or 0.03),
+            vllm_url=os.environ.get("LLM_VLLM_URL", "http://127.0.0.1:8001").strip().rstrip("/"),
+            vllm_model=os.environ.get("LLM_VLLM_MODEL", "dotnet-office").strip(),
+            vllm_api_key=os.environ.get("LLM_VLLM_API_KEY", "").strip(),
+            vllm_wait_seconds=_int("LLM_VLLM_WAIT_SECONDS", 900),
+            rate_per_minute=_int("LLM_RATE_PER_MINUTE", 30),
+            max_streams_per_key=_int("LLM_MAX_STREAMS_PER_KEY", 2),
+            daily_tokens=_int("LLM_DAILY_TOKENS", 200_000),
+            injection_policy=os.environ.get("LLM_INJECTION_POLICY", "flag").strip().lower(),
         )
 
     def adapter_path(self) -> Path | None:

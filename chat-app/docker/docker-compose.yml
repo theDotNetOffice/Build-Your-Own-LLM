@@ -1,0 +1,86 @@
+# Ep 16: the whole DotNet Office AI stack in three containers.
+#
+#   web    nginx + the Angular app (Ep 15). The only port open to the outside (WEB_PORT, default 8080).
+#   api    our FastAPI app (Ep 14): keys, limits, system prompt, history trimming. Internal only.
+#   vllm   the model: Qwen3-4B + our LoRA adapter, served by vLLM. Internal only. Needs an NVIDIA GPU.
+#
+# On any laptop (no GPU, fixed text):    docker compose up --build              (LLM_ENGINE=fake in .env)
+# On a GPU machine (the real model):     docker compose --profile gpu up --build (LLM_ENGINE=vllm in .env)
+# With a temporary public web address:   add  --profile public  (see the deploy section of the README)
+# Settings come from .env in this folder: copy example.env to .env first.
+name: dotnet-office-ai
+
+services:
+  vllm:
+    image: vllm/vllm-openai:v0.35.0
+    profiles: ["gpu"]
+    command: >
+      Qwen/Qwen3-4B-Instruct-2507
+      --host 0.0.0.0 --port 8001
+      --dtype half --max-model-len 2048 --gpu-memory-utilization 0.90 --max-num-seqs 16
+      --enable-lora --max-lora-rank 16 --lora-modules dotnet-office=/adapters/${ADAPTER_NAME:-v2}
+      --api-key ${LLM_VLLM_API_KEY:?set LLM_VLLM_API_KEY in .env}
+    volumes:
+      - ../../projects/dotnet-office-ai/adapters:/adapters:ro   # our adapter from Ep 13, read-only
+      - hf-cache:/root/.cache/huggingface                       # the 8 GB model download is kept between restarts
+    ipc: host                                                   # vLLM's worker processes share memory
+    deploy:
+      resources:
+        reservations:
+          devices: [{ driver: nvidia, count: 1, capabilities: [gpu] }]
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=4)"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 900s                                        # first start: download + load, several minutes
+    restart: unless-stopped
+
+  api:
+    image: dotnet-office-ai/api:ep16
+    build:
+      context: ../..
+      dockerfile: chat-app/docker/api.Dockerfile
+    environment:
+      LLM_ENGINE: ${LLM_ENGINE:-fake}
+      LLM_API_KEYS: ${LLM_API_KEYS:?set LLM_API_KEYS in .env}
+      LLM_VLLM_URL: http://vllm:8001
+      LLM_VLLM_API_KEY: ${LLM_VLLM_API_KEY:-}
+      LLM_VLLM_MODEL: dotnet-office
+      LLM_RATE_PER_MINUTE: ${LLM_RATE_PER_MINUTE:-30}
+      LLM_MAX_STREAMS_PER_KEY: ${LLM_MAX_STREAMS_PER_KEY:-8}
+      LLM_DAILY_TOKENS: ${LLM_DAILY_TOKENS:-500000}
+      LLM_INJECTION_POLICY: ${LLM_INJECTION_POLICY:-flag}
+      LLM_FAKE_CONCURRENT: "1"
+    depends_on:
+      vllm:
+        condition: service_healthy
+        required: false                                         # in fake mode there is no vllm container
+    restart: unless-stopped
+
+  web:
+    image: dotnet-office-ai/web:ep16
+    build:
+      context: ../..
+      dockerfile: chat-app/docker/web.Dockerfile
+    environment:
+      WEB_API_KEY: ${WEB_API_KEY:?set WEB_API_KEY in .env}
+      API_UPSTREAM: http://api:8000
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # A temporary public https address for a demo, with no domain and no account (Cloudflare quick tunnel).
+  # The address is printed in this container's log. Anyone who has it can use the app, within the limits.
+  public:
+    image: cloudflare/cloudflared:2026.12.0
+    profiles: ["public"]
+    command: tunnel --no-autoupdate --url http://web:80
+    depends_on: [web]
+    restart: unless-stopped
+
+volumes:
+  hf-cache:
