@@ -28,8 +28,8 @@ QUESTION = "What does the causal mask do?"
 ANSWER = ("In training we predict every position of a text at once, for speed. The causal mask stops each "
           "position from looking at the tokens after it, so position 5 cannot read token 6, the very token "
           "it must predict. Without the mask the model learns to copy the next token: the training loss "
-          "looks wonderful, but at generation time the next token does not exist yet, so the model has "
-          "learned nothing useful.")
+          "looks wonderful, but at generation time the next token does not exist yet, so the skill it "
+          "learned, copying, no longer works.")
 ONE_LINE = ("The causal mask hides future tokens during training, so the model learns to predict instead of "
             "copying, which matches generation, where the future does not exist yet.")
 STEPS = 600

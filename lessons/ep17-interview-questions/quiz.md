@@ -62,6 +62,6 @@ sorted_p[before >= top_p] = 0.0
 
 **10. Your chat API answers one request at a time on one GPU. In Q15's load test with 8 users at once, what happened, and what is the fix?**
 - A. Every user waited the same short time; nothing to fix
-- B. The slowest user waited about 3.5 seconds for the first token while the total output stayed flat; batch requests with a serving engine such as vLLM and limit the queue
+- B. The slowest user waited about 3.6 seconds for the first token while the total output stayed flat; batch requests with a serving engine such as vLLM and limit the queue
 - C. The server crashed; add more API keys
 - D. Every request got 429; raise the rate limit

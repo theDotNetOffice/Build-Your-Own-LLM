@@ -8,7 +8,7 @@ Command:
 python run_all.py
 ```
 
-Output (exit code 0, 4 minutes 18 seconds):
+Output (exit code 0, 4 minutes 23 seconds):
 
 ```
 ====================================================================================================
@@ -22,7 +22,7 @@ Short answer:
 
 Live demo:
    (first run: training MiniGPT on the team log, 2000 steps, about a minute on a laptop CPU)
-   (trained in 84 s; kept step 1750, validation loss 0.777; saved outputs/team_minigpt.pt)
+   (trained in 86 s; kept step 1750, validation loss 0.777; saved outputs/team_minigpt.pt)
    prompt: 'Tuesday stand-up. Priya will test the order service on'
    as tokens (12): Tuesday ·stand - up . ·Priya ·will ·test ·the ·order ·service ·on
 
@@ -47,7 +47,7 @@ Say this in the interview:
    An LLM predicts a probability for every possible next token, picks one, appends it and repeats,
    so a 100-token answer is 100 passes through the model.
 
-(demo finished in 83.9 s)
+(demo finished in 85.8 s)
 saved outputs/q01_how_llm_generates_text.txt
 ====================================================================================================
 Ep 17, Q2: Why do LLMs use tokenization, and why does it affect cost?
@@ -178,8 +178,8 @@ Short answer:
    In training we predict every position of a text at once, for speed. The causal mask stops each
    position from looking at the tokens after it, so position 5 cannot read token 6, the very token
    it must predict. Without the mask the model learns to copy the next token: the training loss
-   looks wonderful, but at generation time the next token does not exist yet, so the model has
-   learned nothing useful.
+   looks wonderful, but at generation time the next token does not exist yet, so the skill it
+   learned, copying, no longer works.
 
 Live demo:
    MiniGPT with the causal mask, 600 steps
@@ -206,7 +206,7 @@ Say this in the interview:
    The causal mask hides future tokens during training, so the model learns to predict instead of
    copying, which matches generation, where the future does not exist yet.
 
-(demo finished in 48.9 s)
+(demo finished in 50.6 s)
 saved outputs/q05_what_the_causal_mask_does.txt
 ====================================================================================================
 Ep 17, Q6: BERT vs GPT: what is the difference, and when do you use which?
@@ -240,7 +240,7 @@ Say this in the interview:
    BERT reads both ways and fills gaps, so it is best for understanding text; GPT reads left to
    right and predicts the next token, so it is the one that writes.
 
-(demo finished in 56.6 s)
+(demo finished in 57.2 s)
 saved outputs/q06_bert_vs_gpt.txt
 ====================================================================================================
 Ep 17, Q7: What do temperature and Top-P change?
@@ -280,7 +280,7 @@ Say this in the interview:
    Temperature sharpens or flattens the next-token probabilities, and Top-P cuts off the unlikely
    tail; together they trade predictability for variety.
 
-(demo finished in 6.0 s)
+(demo finished in 5.3 s)
 saved outputs/q07_temperature_and_top_p.txt
 ====================================================================================================
 Ep 17, Q8: How do you spot overfitting?
@@ -319,7 +319,7 @@ Say this in the interview:
    Overfitting is when training loss keeps going down but validation loss goes up; you catch it by
    plotting both, and fix it with early stopping, more data or regularisation.
 
-(demo finished in 36.8 s)
+(demo finished in 36.0 s)
 saved outputs/q08_spot_overfitting.txt
 ====================================================================================================
 Ep 17, Q9: Fine-tuning vs RAG vs prompting: which do you use when?
@@ -467,9 +467,9 @@ Live demo:
 
    2. a bigger MiniGPT: 11,077,304 parameters, 6 layers x 6 heads, 384 wide (random weights)
       writing 200 tokens after a 11-token prompt, on this computer's CPU
-      without cache:   6.88 s  (  29.1 tokens/s)  token positions computed: 22,100
-      with cache:      2.21 s  (  90.6 tokens/s)  token positions computed: 210
-      3.1 times faster, same tokens: True
+      without cache:   6.80 s  (  29.4 tokens/s)  token positions computed: 22,100
+      with cache:      2.30 s  (  86.9 tokens/s)  token positions computed: 210
+      3.0 times faster, same tokens: True
       the cache holds 210 tokens and takes 3,780 KB (6 layers x 384 numbers x key and value x 4 bytes = 18 KB per token)
 
    for Qwen3-4B the cache is 144 KB per token in bf16 (Q11): a 4,096-token chat keeps 0.6 GB per user
@@ -538,11 +538,11 @@ Short answer:
    from the whole answer to one token. Handle a client that hangs up by stopping the generation.
 
 Live demo:
-   our API is running at http://127.0.0.1:58007 (only this computer can reach it)
+   our API is running at http://127.0.0.1:46343 (only this computer can reach it)
    the same request, 150 new tokens:
-      one JSON reply: the user sees nothing for  1134.6 ms, then all of it
-      streamed (SSE): first token after         12.9 ms, all 150 tokens after 1265.9 ms
-      the first word arrives 88 times sooner; the total stays about the same
+      one JSON reply: the user sees nothing for   956.9 ms, then all of it
+      streamed (SSE): first token after         11.6 ms, all 150 tokens after 1297.3 ms
+      the first word arrives 83 times sooner; the total stays about the same
       same answer both ways: True
 
    the raw stream (content type 'text/event-stream; charset=utf-8'), first lines:
@@ -563,7 +563,7 @@ Say this in the interview:
    Stream with Server-Sent Events: send each token as an event over one open HTTP response, so time
    to first token is one step instead of the whole answer; the total time does not change.
 
-(demo finished in 2.8 s)
+(demo finished in 2.6 s)
 saved outputs/q14_stream_answers_in_real_time.txt
 ====================================================================================================
 Ep 17, Q15: How do you serve an LLM to many users safely?
@@ -578,13 +578,13 @@ Short answer:
    cost.
 
 Live demo:
-   our API is running at http://127.0.0.1:46481: 10 API keys, 10 requests a minute and 2 open answers per key
+   our API is running at http://127.0.0.1:57687: 10 API keys, 10 requests a minute and 2 open answers per key
 
    1. Load test: every user sends one question at the same moment, one answer generated at a time
       users   first token: fastest   middle   slowest      all done   tokens/s for everyone
-          1                0.016 s   0.016 s   0.016 s       0.56 s          108
-          4                0.050 s   0.759 s   1.365 s       1.79 s          134
-          8                0.079 s   1.807 s   3.471 s       3.91 s          123
+          1                0.014 s   0.014 s   0.014 s       0.53 s          112
+          4                0.049 s   0.826 s   1.588 s       2.08 s          115
+          8                0.101 s   1.879 s   3.629 s       4.11 s          117
       the slowest user's wait grows with every user ahead in the line, while the server's total
       output stays flat: that is the case for batching (vLLM in Ep 16) and for a queue limit
 
@@ -600,7 +600,7 @@ Say this in the interview:
    then protect the GPU with API keys, per-key rate and usage limits that return 429, and a model
    that holds no secrets or powers.
 
-(demo finished in 7.5 s)
+(demo finished in 8.0 s)
 saved outputs/q15_serve_many_users_safely.txt
 ====================================================================================================
 Ep 17: LLM interview questions, answered live with code
@@ -650,7 +650,7 @@ Q14. How do you stream answers in real time?
 Q15. How do you serve an LLM to many users safely?
    Load the model once, stream, batch with a serving engine, and load-test the time to first token; then protect the GPU with API keys, per-key rate and usage limits that return 429, and a model that holds no secrets or powers.
 
-(all done in 256 s)
+(all done in 261 s)
 saved outputs/ep17_summary.txt
 ```
 
