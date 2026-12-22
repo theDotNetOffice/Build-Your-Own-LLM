@@ -4,8 +4,8 @@ Every video shows its hardware tag at the start. Run `python lessons/ep01-what-w
 
 | Tag | What you need | Videos |
 |---|---|---|
-| **CPU** | Any laptop or desktop with Python 3.12 or 3.13, 8 GB RAM, about 10 GB free disk | 1 to 8, 10, 12, 15, most of 17 |
-| **Colab** | A free Google Colab T4 GPU (16 GB). Free GPU time is not guaranteed; Kaggle notebooks are the backup | 9, 11, 13, 14, parts of 17 |
+| **CPU** | Any laptop or desktop with Python 3.12 or 3.13, 8 GB RAM, about 10 GB free disk | 1 to 8, 10, 12, 15, 17 |
+| **Colab** | A free Google Colab T4 GPU (16 GB). Free GPU time is not guaranteed; Kaggle notebooks are the backup | 9, 11, 13, 14 |
 | **GPU16** | An NVIDIA GPU with 16 GB or more, or a paid Colab or cloud GPU | 13 (optional larger runs), 14, 16 |
 
 ## Disk space

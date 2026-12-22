@@ -51,6 +51,6 @@ Hardware tags: **CPU** = any laptop. **Colab** = free Google Colab T4 GPU (Kaggl
 
 | Ep | Title | Code folder | Hardware |
 |---|---|---|---|
-| 17 | LLM Interview Questions, Answered Live with Code | `lessons/ep17-interview-questions/` | CPU (Q12, Q14, Q15: Colab) |
+| 17 | LLM Interview Questions, Answered Live with Code | `lessons/ep17-interview-questions/` | CPU (all 15 demos) |
 
 Each section ends with a 10-question quiz. There is a 40-question final exam and one assignment for each project part (C, D and E).
